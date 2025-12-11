@@ -226,6 +226,14 @@ const Index = () => {
                 </div>
               </div>
             </div>
+            {/* Mobile Tutorial Button */}
+            <Link 
+              to="/reconstitute"
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-primary bg-accent border border-primary/20 rounded-xl hover:bg-primary/10 transition-colors md:hidden"
+            >
+              <HelpCircle size={16} />
+              Need a Tutorial?
+            </Link>
           </section>
         </div>
 
@@ -241,7 +249,7 @@ const Index = () => {
 
         {/* Results Section */}
         <section className="card-section">
-          <div className="flex justify-end mb-4">
+          <div className="hidden md:flex justify-end mb-4">
             <Link 
               to="/reconstitute"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors"
@@ -251,13 +259,13 @@ const Index = () => {
             </Link>
           </div>
           
-          <div className="mb-8">
+          <div className="mb-8 text-center">
             {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
               <>
-                <p className="text-lg md:text-2xl text-foreground mb-2 whitespace-nowrap">
+                <p className="text-xl md:text-2xl text-foreground mb-2">
                   To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
                 </p>
-                <p className="text-3xl md:text-4xl font-bold text-primary">
+                <p className="text-4xl md:text-5xl font-bold text-primary">
                   Pull to {units.toFixed(1)} Units
                 </p>
               </>
