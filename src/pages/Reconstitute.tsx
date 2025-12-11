@@ -19,7 +19,6 @@ const steps = [
         </li>
         <li>Alcohol wipes</li>
         <li>A syringe for mixing</li>
-        <li>A clean, flat surface</li>
       </ul>
     ),
   },
@@ -160,41 +159,25 @@ const WhySection = () => {
   
   return (
     <div className="bg-accent border border-primary/20 rounded-xl p-5">
-      {/* Mobile: clickable with arrow */}
-      <div className="md:hidden">
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="w-full flex items-center justify-between gap-3"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-              <Lightbulb className="w-4 h-4 text-primary" />
-            </div>
-            <h2 className="font-semibold text-foreground">Why do I need to do this?</h2>
-          </div>
-          <ChevronDown 
-            className={`w-5 h-5 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} 
-          />
-        </button>
-        {isOpen && (
-          <p className="text-muted-foreground mt-4 pl-11">
-            {explanationText}
-          </p>
-        )}
-      </div>
-      
-      {/* Desktop: always show text */}
-      <div className="hidden md:block">
-        <div className="flex items-center gap-3 mb-3">
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between gap-3"
+      >
+        <div className="flex items-center gap-3">
           <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
             <Lightbulb className="w-4 h-4 text-primary" />
           </div>
           <h2 className="font-semibold text-foreground">Why do I need to do this?</h2>
         </div>
-        <p className="text-muted-foreground pl-11">
+        <ChevronDown 
+          className={`w-5 h-5 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} 
+        />
+      </button>
+      {isOpen && (
+        <p className="text-muted-foreground mt-4 pl-11">
           {explanationText}
         </p>
-      </div>
+      )}
     </div>
   );
 };
@@ -262,7 +245,7 @@ const Reconstitute = () => {
         {/* Header */}
         <header className="text-center">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            How to Reconstitute Your Peptide
+            How to Reconstitute Peptides
           </h1>
           <p className="text-muted-foreground">
             A step-by-step guide for beginners
