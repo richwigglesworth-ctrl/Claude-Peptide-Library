@@ -7,6 +7,7 @@ import { OptionButtons } from "@/components/calculator/OptionButtons";
 import { SyringeVisual } from "@/components/calculator/SyringeVisual";
 import { WaterInfoModal } from "@/components/calculator/WaterInfoModal";
 import { SyringeInfoModal } from "@/components/calculator/SyringeInfoModal";
+import { HelpTooltip } from "@/components/HelpTooltip";
 
 const Index = () => {
   // Syringe selection
@@ -124,7 +125,10 @@ const Index = () => {
                   <img src="/images/peptide-vial.png" alt="Peptide vial" className="w-full h-full object-contain" />
                 </div>
                 <div className="flex-1 space-y-2">
-                  <h3 className="font-medium text-foreground text-sm">Peptide Vial Quantity</h3>
+                  <div className="flex items-center">
+                    <h3 className="font-medium text-foreground text-sm">Peptide Vial Quantity</h3>
+                    <HelpTooltip content="The total amount of peptide in your vial. Check the label - typically printed in mg." />
+                  </div>
                   <OptionButtons
                     options={[
                       { label: "5 mg", value: 5 },
@@ -162,6 +166,7 @@ const Index = () => {
                 <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-medium text-foreground text-sm">Bacteriostatic Water Added</h3>
+                    <HelpTooltip content="Sterile water with 0.9% benzyl alcohol that prevents bacteria growth. Do not use regular water." />
                     <button
                       onClick={() => setIsWaterModalOpen(true)}
                       className="text-xs text-primary hover:underline"
@@ -229,9 +234,10 @@ const Index = () => {
                       <span className="text-muted-foreground text-sm">mcg</span>
                     </div>
                   )}
-                  <div className="text-xs text-primary flex gap-3">
+                  <div className="text-xs text-primary flex gap-3 items-center">
                     <p>500 mcg = 0.5 mg</p>
                     <p>1000 mcg = 1 mg</p>
+                    <HelpTooltip content="mcg = micrograms. There are 1000 mcg in 1 mg." />
                   </div>
                 </div>
               </div>
@@ -267,8 +273,9 @@ const Index = () => {
                 <p className="text-xl md:text-2xl text-foreground mb-2">
                   To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
                 </p>
-                <p className="text-4xl md:text-5xl font-bold text-primary">
+                <p className="text-4xl md:text-5xl font-bold text-primary inline-flex items-center justify-center gap-1">
                   Pull to {units.toFixed(1)} Units
+                  <HelpTooltip content="Units are the marks on an insulin syringe. 100 units = 1 ml." />
                 </p>
               </>
             ) : (

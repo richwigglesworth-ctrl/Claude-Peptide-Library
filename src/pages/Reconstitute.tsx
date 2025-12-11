@@ -2,6 +2,7 @@ import { Layout } from "@/components/Layout";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, Droplets, Lightbulb } from "lucide-react";
 import { useState } from "react";
+import { HelpTooltip } from "@/components/HelpTooltip";
 const steps = [
   {
     number: 1,
@@ -9,7 +10,13 @@ const steps = [
     content: (
       <ul className="list-disc list-inside space-y-1 text-muted-foreground">
         <li>Your peptide vial (contains powder)</li>
-        <li>Bacteriostatic water (BAC water)</li>
+        <li className="flex items-start gap-1">
+          <span className="mt-0.5">•</span>
+          <span className="flex items-center">
+            Bacteriostatic water (BAC water)
+            <HelpTooltip content="Sterile water with 0.9% benzyl alcohol that prevents bacteria growth." />
+          </span>
+        </li>
         <li>Alcohol wipes</li>
         <li>A syringe for mixing</li>
         <li>A clean, flat surface</li>
@@ -31,7 +38,9 @@ const steps = [
     content: (
       <div className="space-y-3">
         <p className="text-muted-foreground">
-          Both your peptide vial and your bacteriostatic water vial have plastic caps on top. Pop these off. Underneath you'll see a rubber stopper - this is where the needle goes through.
+          Both your peptide vial and your bacteriostatic water vial have plastic caps on top. Pop these off. Underneath you'll see a rubber stopper
+          <HelpTooltip content="The rubber top that stays on the vial. The needle goes through this - do not remove it." />
+          {" "}- this is where the needle goes through.
         </p>
         <p className="font-medium text-foreground bg-accent px-3 py-2 rounded-lg">
           Do not remove the rubber stopper. Only remove the plastic cap.
