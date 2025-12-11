@@ -10,12 +10,9 @@ const steps = [
     content: (
       <ul className="list-disc list-inside space-y-1 text-muted-foreground">
         <li>Your peptide vial (contains powder)</li>
-        <li className="flex items-start gap-1">
-          <span className="mt-0.5">•</span>
-          <span className="flex items-center">
-            Bacteriostatic water (BAC water)
-            <HelpTooltip content="Sterile water with 0.9% benzyl alcohol that prevents bacteria growth." />
-          </span>
+        <li>
+          Bacteriostatic water (BAC water)
+          <HelpTooltip content="Sterile water with 0.9% benzyl alcohol that prevents bacteria growth." />
         </li>
         <li>Alcohol wipes</li>
         <li>A syringe for mixing</li>
