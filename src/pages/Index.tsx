@@ -240,9 +240,8 @@ const Index = () => {
         )}
 
         {/* Results Section */}
-        <section className="card-section">
-          <div className="flex items-start justify-between mb-2">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">Your Dose</p>
+        <section className="card-section text-center">
+          <div className="flex justify-end mb-4">
             <Link 
               to="/reconstitute"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors"
@@ -254,10 +253,10 @@ const Index = () => {
           
           {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
             <>
-              <p className="text-lg text-foreground mb-1">
+              <p className="text-xl md:text-2xl text-foreground mb-2">
                 To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
               </p>
-              <p className="text-2xl md:text-3xl font-bold text-primary mb-1">
+              <p className="text-3xl md:text-4xl font-bold text-primary mb-2">
                 Pull to {units.toFixed(1)} Units
               </p>
               <p className="text-muted-foreground mb-6">
