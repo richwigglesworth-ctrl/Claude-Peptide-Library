@@ -246,13 +246,13 @@ const Reconstitute = () => {
             to="/" 
             className="block w-full p-4 bg-primary text-primary-foreground text-center font-medium rounded-xl hover:bg-primary/90 transition-colors"
           >
-            Ready to calculate your dose? Go to Calculator →
+            Calculate Dosage
           </Link>
           <Link 
             to="/supplies" 
             className="block w-full p-4 bg-card border border-border text-foreground text-center font-medium rounded-xl hover:bg-muted transition-colors"
           >
-            Need to buy supplies? Check our Supplies page →
+            View Supplies
           </Link>
         </div>
       </div>
