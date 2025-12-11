@@ -240,26 +240,35 @@ const Index = () => {
         )}
 
         {/* Results Section */}
-        <section className="card-section text-center">
-          <div className="flex justify-end mb-2">
+        <section className="card-section">
+          <div className="flex items-start justify-between mb-6">
+            <div className="text-left">
+              {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
+                <>
+                  <p className="text-xl md:text-2xl text-foreground mb-1">
+                    To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
+                  </p>
+                  <p className="text-3xl md:text-4xl font-bold text-primary">
+                    Pull to {units.toFixed(1)} Units
+                  </p>
+                </>
+              ) : (
+                <p className="text-muted-foreground">
+                  Configure your dose details above to see results.
+                </p>
+              )}
+            </div>
             <Link 
               to="/reconstitute"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors flex-shrink-0"
             >
               <HelpCircle size={14} />
               Need a Tutorial?
             </Link>
           </div>
           
-          {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
+          {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 && (
             <>
-              <p className="text-xl md:text-2xl text-foreground mb-2">
-                To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
-              </p>
-              <p className="text-3xl md:text-4xl font-bold text-primary mb-4">
-                Pull to {units.toFixed(1)} Units
-              </p>
-
               <SyringeVisual 
                 syringeSize={selectedSyringe} 
                 units={Math.min(units, maxUnits)} 
@@ -269,10 +278,6 @@ const Index = () => {
                 Visual representation. Ensure you read your specific syringe markings carefully.
               </p>
             </>
-          ) : (
-            <p className="text-muted-foreground">
-              Configure your dose details above to see results.
-            </p>
           )}
         </section>
       </div>
