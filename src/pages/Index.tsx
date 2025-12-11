@@ -6,6 +6,7 @@ import { SyringeSelector } from "@/components/calculator/SyringeSelector";
 import { OptionButtons } from "@/components/calculator/OptionButtons";
 import { SyringeVisual } from "@/components/calculator/SyringeVisual";
 import { WaterInfoModal } from "@/components/calculator/WaterInfoModal";
+import { SyringeInfoModal } from "@/components/calculator/SyringeInfoModal";
 
 const Index = () => {
   // Syringe selection
@@ -28,6 +29,7 @@ const Index = () => {
   
   // Modal state
   const [isWaterModalOpen, setIsWaterModalOpen] = useState(false);
+  const [isSyringeModalOpen, setIsSyringeModalOpen] = useState(false);
 
   // Get effective values
   const effectivePeptide = isPeptideCustom ? parseFloat(customPeptide) || 0 : peptideAmount;
@@ -92,9 +94,17 @@ const Index = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[35%_1fr] gap-6 lg:gap-8">
           {/* Left Column - Syringe Selection */}
           <section>
-            <h2 className="text-lg font-semibold text-foreground mb-3">
-              1. Select Your Syringe
-            </h2>
+            <div className="flex items-center gap-2 mb-3">
+              <h2 className="text-lg font-semibold text-foreground">
+                1. Select Your Syringe
+              </h2>
+              <button
+                onClick={() => setIsSyringeModalOpen(true)}
+                className="text-xs text-primary hover:underline"
+              >
+                Not sure?
+              </button>
+            </div>
             <SyringeSelector 
               selected={selectedSyringe} 
               onSelect={setSelectedSyringe} 
@@ -294,6 +304,10 @@ const Index = () => {
       <WaterInfoModal 
         isOpen={isWaterModalOpen} 
         onClose={() => setIsWaterModalOpen(false)} 
+      />
+      <SyringeInfoModal 
+        isOpen={isSyringeModalOpen} 
+        onClose={() => setIsSyringeModalOpen(false)} 
       />
     </Layout>
   );
