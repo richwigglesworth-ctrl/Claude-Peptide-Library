@@ -229,21 +229,13 @@ const Index = () => {
                       <span className="text-muted-foreground text-sm">mcg</span>
                     </div>
                   )}
-                  <div className="text-xs text-primary space-y-0.5">
+                  <div className="text-xs text-primary flex gap-3">
                     <p>500 mcg = 0.5 mg</p>
                     <p>1000 mcg = 1 mg</p>
                   </div>
                 </div>
               </div>
             </div>
-            {/* Mobile Tutorial Button */}
-            <Link 
-              to="/reconstitute"
-              className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-primary bg-accent border border-primary/20 rounded-xl hover:bg-primary/10 transition-colors md:hidden"
-            >
-              <HelpCircle size={16} />
-              Need a Tutorial?
-            </Link>
           </section>
         </div>
 
@@ -298,6 +290,15 @@ const Index = () => {
               </p>
             </>
           )}
+          
+          {/* Mobile Tutorial Button */}
+          <Link 
+            to="/reconstitute"
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-primary bg-accent border border-primary/20 rounded-xl hover:bg-primary/10 transition-colors md:hidden"
+          >
+            <HelpCircle size={16} />
+            Need a Tutorial?
+          </Link>
         </section>
       </div>
 
