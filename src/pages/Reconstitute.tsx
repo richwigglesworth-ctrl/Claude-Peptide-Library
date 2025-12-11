@@ -1,7 +1,7 @@
 import { Layout } from "@/components/Layout";
 import { Link } from "react-router-dom";
-import { ArrowRight, Lightbulb } from "lucide-react";
-
+import { ChevronDown, Lightbulb } from "lucide-react";
+import { useState } from "react";
 const steps = [
   {
     number: 1,
@@ -144,6 +144,52 @@ const steps = [
   },
 ];
 
+const WhySection = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  
+  const explanationText = "Your peptide comes as a powder. It needs to be mixed with bacteriostatic water before you can use it. This process is called reconstitution. Once mixed, your peptide becomes a liquid you can draw into a syringe.";
+  
+  return (
+    <div className="bg-accent border border-primary/20 rounded-xl p-5">
+      {/* Mobile: clickable with arrow */}
+      <div className="md:hidden">
+        <button 
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-full flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+              <Lightbulb className="w-4 h-4 text-primary" />
+            </div>
+            <h2 className="font-semibold text-foreground">Why do I need to do this?</h2>
+          </div>
+          <ChevronDown 
+            className={`w-5 h-5 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} 
+          />
+        </button>
+        {isOpen && (
+          <p className="text-muted-foreground mt-4 pl-11">
+            {explanationText}
+          </p>
+        )}
+      </div>
+      
+      {/* Desktop: always show text */}
+      <div className="hidden md:block">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <Lightbulb className="w-4 h-4 text-primary" />
+          </div>
+          <h2 className="font-semibold text-foreground">Why do I need to do this?</h2>
+        </div>
+        <p className="text-muted-foreground pl-11">
+          {explanationText}
+        </p>
+      </div>
+    </div>
+  );
+};
+
 const Reconstitute = () => {
   return (
     <Layout>
@@ -159,23 +205,7 @@ const Reconstitute = () => {
         </header>
 
         {/* Why Section */}
-        <div className="bg-accent border border-primary/20 rounded-xl p-5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                <Lightbulb className="w-4 h-4 text-primary" />
-              </div>
-              <h2 className="font-semibold text-foreground">Why do I need to do this?</h2>
-            </div>
-            <Link 
-              to="/supplies" 
-              className="text-primary text-sm font-medium inline-flex items-center gap-1 hover:underline whitespace-nowrap"
-            >
-              Check our Supplies
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
+        <WhySection />
 
         {/* Steps */}
         <div className="space-y-4">
