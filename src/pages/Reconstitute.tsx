@@ -1,8 +1,56 @@
 import { Layout } from "@/components/Layout";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown, Droplets, Lightbulb } from "lucide-react";
+import { ArrowRight, ChevronDown, Droplets, Lightbulb, AlertCircle } from "lucide-react";
 import { useState } from "react";
 import { HelpTooltip } from "@/components/HelpTooltip";
+
+const Step5Content = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  
+  return (
+    <div className="space-y-3">
+      <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+        <li>Pull back the syringe plunger to fill it with air (same amount as water you'll add)</li>
+        <li>Push the needle into the bacteriostatic water vial</li>
+        <li>Push the air into the vial</li>
+        <li>Turn the vial upside down</li>
+        <li>Pull back the plunger slowly until you have the correct amount</li>
+        <li>Remove the needle</li>
+      </ol>
+      
+      <div className="bg-primary/10 border border-primary/20 rounded-lg p-3">
+        <button 
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-full flex items-center justify-between gap-2"
+        >
+          <div className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-primary" />
+            <span className="font-medium text-foreground text-sm">Syringe not filling?</span>
+          </div>
+          <ChevronDown 
+            className={`w-4 h-4 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} 
+          />
+        </button>
+        
+        {isOpen && (
+          <div className="mt-3 pt-3 border-t border-primary/20 text-sm text-muted-foreground space-y-2">
+            <p>If the liquid won't come out, you need more air in the vial.</p>
+            <ol className="list-decimal list-inside space-y-1">
+              <li>Remove the needle from the vial</li>
+              <li>Pull back the plunger to fill the syringe with air</li>
+              <li>Insert the needle back into the vial</li>
+              <li>Push the air in</li>
+              <li>Try drawing again</li>
+            </ol>
+            <p className="text-muted-foreground/80">
+              Vials are vacuum-sealed. Air creates pressure that pushes the liquid out.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 const steps = [
   {
     number: 1,
@@ -65,16 +113,7 @@ const steps = [
   {
     number: 5,
     title: "Draw the Bacteriostatic Water",
-    content: (
-      <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
-        <li>Pull back the syringe plunger to fill it with air (same amount as water you'll add)</li>
-        <li>Push the needle into the bacteriostatic water vial</li>
-        <li>Push the air into the vial</li>
-        <li>Turn the vial upside down</li>
-        <li>Pull back the plunger slowly until you have the correct amount</li>
-        <li>Remove the needle</li>
-      </ol>
-    ),
+    content: <Step5Content />,
   },
   {
     number: 6,
@@ -141,7 +180,12 @@ const steps = [
         <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
           <li>Clean the rubber stopper with an alcohol wipe</li>
           <li>Use the calculator to find how many units to draw</li>
-          <li>Draw your dose</li>
+          <li>
+            Draw your dose
+            <span className="block text-sm text-muted-foreground/80 mt-0.5 ml-5">
+              (If liquid won't draw out, add more air to the vial - same as Step 5)
+            </span>
+          </li>
           <li>Inject as directed</li>
         </ol>
       </div>
