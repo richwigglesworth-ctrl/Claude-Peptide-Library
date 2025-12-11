@@ -1,13 +1,219 @@
 import { Layout } from "@/components/Layout";
+import { Link } from "react-router-dom";
+import { ArrowRight, Lightbulb } from "lucide-react";
+
+const steps = [
+  {
+    number: 1,
+    title: "What You'll Need",
+    content: (
+      <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+        <li>Your peptide vial (contains powder)</li>
+        <li>Bacteriostatic water (BAC water)</li>
+        <li>Alcohol wipes</li>
+        <li>A syringe for mixing</li>
+        <li>A clean, flat surface</li>
+      </ul>
+    ),
+  },
+  {
+    number: 2,
+    title: "Wash Your Hands",
+    content: (
+      <p className="text-muted-foreground">
+        Wash your hands with soap and water. Dry them completely. This keeps bacteria away from your peptides.
+      </p>
+    ),
+  },
+  {
+    number: 3,
+    title: "Remove the Caps",
+    content: (
+      <div className="space-y-3">
+        <p className="text-muted-foreground">
+          Both your peptide vial and your bacteriostatic water vial have plastic caps on top. Pop these off. Underneath you'll see a rubber stopper - this is where the needle goes through.
+        </p>
+        <p className="font-medium text-foreground bg-accent px-3 py-2 rounded-lg">
+          Do not remove the rubber stopper. Only remove the plastic cap.
+        </p>
+      </div>
+    ),
+  },
+  {
+    number: 4,
+    title: "Clean the Rubber Stoppers",
+    content: (
+      <div className="space-y-3">
+        <p className="text-muted-foreground">
+          Take an alcohol wipe and clean the top of <strong className="text-foreground">both</strong> rubber stoppers:
+        </p>
+        <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+          <li>Wipe the top of your peptide vial</li>
+          <li>Wipe the top of your bacteriostatic water vial</li>
+        </ul>
+        <p className="text-muted-foreground">
+          Let them air dry for a few seconds. This kills any germs.
+        </p>
+      </div>
+    ),
+  },
+  {
+    number: 5,
+    title: "Draw the Bacteriostatic Water",
+    content: (
+      <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+        <li>Pull back the syringe plunger to fill it with air (same amount as water you'll add)</li>
+        <li>Push the needle into the bacteriostatic water vial</li>
+        <li>Push the air into the vial</li>
+        <li>Turn the vial upside down</li>
+        <li>Pull back the plunger slowly until you have the correct amount</li>
+        <li>Remove the needle</li>
+      </ol>
+    ),
+  },
+  {
+    number: 6,
+    title: "Add Water to Your Peptide Vial",
+    content: (
+      <div className="space-y-3">
+        <p className="font-medium text-primary">Go slow. This is the most important step.</p>
+        <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+          <li>Push the needle into your peptide vial</li>
+          <li><strong className="text-foreground">Aim at the inside wall of the vial - not directly at the powder</strong></li>
+          <li>Push the plunger very slowly</li>
+          <li>Let the water trickle down the side</li>
+        </ol>
+        <p className="font-medium text-foreground bg-destructive/10 text-destructive px-3 py-2 rounded-lg">
+          Do not squirt water directly onto the powder. Peptides are fragile.
+        </p>
+      </div>
+    ),
+  },
+  {
+    number: 7,
+    title: "Let It Dissolve",
+    content: (
+      <div className="space-y-3">
+        <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+          <li>Remove the needle</li>
+          <li><strong className="text-foreground">Do not shake</strong></li>
+          <li>Gently swirl in small circles if needed</li>
+          <li>Set it down and wait 5-10 minutes</li>
+          <li>The powder should dissolve into a clear liquid</li>
+        </ol>
+        <p className="text-muted-foreground bg-accent px-3 py-2 rounded-lg">
+          <strong className="text-foreground">Still see powder?</strong> Wait longer. Gently swirl again. Most dissolve within 10-30 minutes.
+        </p>
+      </div>
+    ),
+  },
+  {
+    number: 8,
+    title: "Store Your Peptide",
+    content: (
+      <div className="space-y-3">
+        <p className="text-muted-foreground">
+          Once mixed with water, your peptide <strong className="text-foreground">must be refrigerated.</strong>
+        </p>
+        <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+          <li>Store in the refrigerator (not freezer)</li>
+          <li>Keep away from light</li>
+          <li>Lasts 3-4 weeks in the fridge</li>
+          <li>Unmixed powder can be stored much longer</li>
+        </ul>
+      </div>
+    ),
+  },
+  {
+    number: 9,
+    title: "You're Ready",
+    content: (
+      <div className="space-y-3">
+        <p className="text-muted-foreground">
+          Your peptide is now reconstituted and ready to use.
+        </p>
+        <p className="text-muted-foreground">When it's time to take your dose:</p>
+        <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+          <li>Clean the rubber stopper with an alcohol wipe</li>
+          <li>Use the calculator to find how many units to draw</li>
+          <li>Draw your dose</li>
+          <li>Inject as directed</li>
+        </ol>
+      </div>
+    ),
+  },
+];
 
 const Reconstitute = () => {
   return (
     <Layout>
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <h1 className="text-3xl font-semibold text-foreground mb-4">How to Reconstitute</h1>
-        <p className="text-muted-foreground text-center">
-          Step-by-step reconstitution guide coming soon.
-        </p>
+      <div className="space-y-8">
+        {/* Header */}
+        <header className="text-center">
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+            How to Reconstitute Your Peptide
+          </h1>
+          <p className="text-muted-foreground">
+            A step-by-step guide for beginners
+          </p>
+        </header>
+
+        {/* Why Section */}
+        <div className="bg-accent border border-primary/20 rounded-xl p-5">
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+              <Lightbulb className="w-4 h-4 text-primary" />
+            </div>
+            <div className="space-y-2">
+              <h2 className="font-semibold text-foreground">Why do I need to do this?</h2>
+              <p className="text-muted-foreground text-sm">
+                Your peptide comes as a powder. It needs to be mixed with bacteriostatic water before you can use it. This process is called reconstitution. Once mixed, your peptide becomes a liquid you can draw into a syringe.
+              </p>
+              <Link 
+                to="/supplies" 
+                className="text-primary text-sm font-medium inline-flex items-center gap-1 hover:underline"
+              >
+                Need supplies? Check our Supplies page
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Steps */}
+        <div className="space-y-4">
+          {steps.map((step) => (
+            <div key={step.number} className="card-section">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                  {step.number}
+                </div>
+                <div className="flex-1 space-y-3">
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {step.title}
+                  </h3>
+                  {step.content}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Links */}
+        <div className="space-y-3 pt-4">
+          <Link 
+            to="/" 
+            className="block w-full p-4 bg-primary text-primary-foreground text-center font-medium rounded-xl hover:bg-primary/90 transition-colors"
+          >
+            Ready to calculate your dose? Go to Calculator →
+          </Link>
+          <Link 
+            to="/supplies" 
+            className="block w-full p-4 bg-card border border-border text-foreground text-center font-medium rounded-xl hover:bg-muted transition-colors"
+          >
+            Need to buy supplies? Check our Supplies page →
+          </Link>
+        </div>
       </div>
     </Layout>
   );
