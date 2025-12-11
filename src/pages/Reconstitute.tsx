@@ -191,43 +191,57 @@ const WhySection = () => {
 };
 
 const WaterAmountCallout = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  
   return (
-    <div className="bg-accent border border-primary/20 rounded-xl p-5 space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-          <Droplets className="w-4 h-4 text-primary" />
+    <div className="bg-accent border border-primary/20 rounded-xl p-5">
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between gap-3"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+            <Droplets className="w-4 h-4 text-primary" />
+          </div>
+          <h2 className="font-semibold text-foreground">How Much Water Should I Add?</h2>
         </div>
-        <h2 className="font-semibold text-foreground">How Much Water Should I Add?</h2>
-      </div>
+        <ChevronDown 
+          className={`w-5 h-5 text-muted-foreground transition-transform ${isOpen ? 'rotate-180' : ''}`} 
+        />
+      </button>
       
-      <div className="space-y-3 pl-11">
-        <p className="text-muted-foreground">A simple rule: match your vial size.</p>
-        
-        <ul className="space-y-1 text-muted-foreground">
-          <li><strong className="text-foreground">5 mg vial</strong> → add 0.5 ml water</li>
-          <li><strong className="text-foreground">10 mg vial</strong> → add 1 ml water</li>
-          <li><strong className="text-foreground">20 mg vial</strong> → add 2 ml water</li>
-        </ul>
-        
-        <p className="text-muted-foreground">
-          You don't have to do it this way, but it makes the math easier.
-        </p>
-        
-        <div className="space-y-1 text-muted-foreground">
-          <p><strong className="text-foreground">Less water</strong> = stronger = smaller injection</p>
-          <p><strong className="text-foreground">More water</strong> = weaker = larger injection</p>
+      {isOpen && (
+        <div className="space-y-4 mt-4">
+          <div className="space-y-3 pl-11">
+            <p className="text-muted-foreground">A simple rule: match your vial size.</p>
+            
+            <ul className="space-y-1 text-muted-foreground">
+              <li><strong className="text-foreground">5 mg vial</strong> → add 0.5 ml water</li>
+              <li><strong className="text-foreground">10 mg vial</strong> → add 1 ml water</li>
+              <li><strong className="text-foreground">20 mg vial</strong> → add 2 ml water</li>
+            </ul>
+            
+            <p className="text-muted-foreground">
+              You don't have to do it this way, but it makes the math easier.
+            </p>
+            
+            <div className="space-y-1 text-muted-foreground">
+              <p><strong className="text-foreground">Less water</strong> = stronger = smaller injection</p>
+              <p><strong className="text-foreground">More water</strong> = weaker = larger injection</p>
+            </div>
+          </div>
+          
+          <div className="pl-11">
+            <Link 
+              to="/" 
+              className="text-primary text-sm font-medium inline-flex items-center gap-1 hover:underline"
+            >
+              Use the Calculator to double-check
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
-      </div>
-      
-      <div className="pl-11">
-        <Link 
-          to="/" 
-          className="text-primary text-sm font-medium inline-flex items-center gap-1 hover:underline"
-        >
-          Use the Calculator to double-check
-          <ArrowRight size={14} />
-        </Link>
-      </div>
+      )}
     </div>
   );
 };
