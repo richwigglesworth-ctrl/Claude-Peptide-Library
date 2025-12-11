@@ -42,9 +42,9 @@ export function SyringeVisual({ syringeSize, units }: SyringeVisualProps) {
                 <div 
                   className={`w-px ${
                     isLabeled 
-                      ? 'h-5 bg-foreground/70' 
+                      ? 'h-5 bg-foreground' 
                       : isMajor 
-                        ? 'h-3.5 bg-foreground/50' 
+                        ? 'h-3.5 bg-foreground/80' 
                         : 'h-2 bg-foreground/30'
                   }`}
                 />
