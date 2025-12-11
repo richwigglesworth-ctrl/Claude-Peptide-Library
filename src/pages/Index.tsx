@@ -197,7 +197,6 @@ const Index = () => {
                   <h3 className="font-medium text-foreground text-sm">Desired Dose</h3>
                   <OptionButtons
                     options={[
-                      { label: "100 mcg", value: 100 },
                       { label: "250 mcg", value: 250 },
                       { label: "500 mcg", value: 500 },
                       { label: "1000 mcg", value: 1000 },
