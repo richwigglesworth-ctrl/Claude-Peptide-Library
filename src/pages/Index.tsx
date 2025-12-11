@@ -110,8 +110,8 @@ const Index = () => {
             <div className="space-y-6">
               {/* Peptide Vial Quantity */}
               <div className="flex items-start gap-4">
-                <div className="w-14 h-16 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
-                  <div className="w-5 h-12 bg-primary/20 rounded-sm border-2 border-primary/40" />
+                <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
+                  <img src="/images/peptide-vial.png" alt="Peptide vial" className="w-full h-full object-contain" />
                 </div>
                 <div className="flex-1 space-y-2">
                   <h3 className="font-medium text-foreground text-sm">Peptide Vial Quantity</h3>
@@ -146,8 +146,8 @@ const Index = () => {
 
               {/* Bacteriostatic Water Added */}
               <div className="flex items-start gap-4">
-                <div className="w-14 h-16 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
-                  <div className="w-7 h-10 bg-blue-100 rounded border-2 border-blue-200" />
+                <div className="w-14 h-16 flex items-center justify-center flex-shrink-0">
+                  <img src="/images/bac-water-bottle.png" alt="Bacteriostatic water" className="w-full h-full object-contain" />
                 </div>
                 <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
