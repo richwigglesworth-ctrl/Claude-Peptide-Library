@@ -241,30 +241,31 @@ const Index = () => {
 
         {/* Results Section */}
         <section className="card-section">
-          <div className="flex items-start justify-between mb-6">
-            <div className="text-left">
-              {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
-                <>
-                  <p className="text-xl md:text-2xl text-foreground mb-1">
-                    To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
-                  </p>
-                  <p className="text-3xl md:text-4xl font-bold text-primary">
-                    Pull to {units.toFixed(1)} Units
-                  </p>
-                </>
-              ) : (
-                <p className="text-muted-foreground">
-                  Configure your dose details above to see results.
-                </p>
-              )}
-            </div>
+          <div className="flex justify-end mb-4">
             <Link 
               to="/reconstitute"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors flex-shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors"
             >
               <HelpCircle size={14} />
               Need a Tutorial?
             </Link>
+          </div>
+          
+          <div className="mb-8">
+            {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
+              <>
+                <p className="text-lg md:text-2xl text-foreground mb-2 whitespace-nowrap">
+                  To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
+                </p>
+                <p className="text-3xl md:text-4xl font-bold text-primary">
+                  Pull to {units.toFixed(1)} Units
+                </p>
+              </>
+            ) : (
+              <p className="text-muted-foreground">
+                Configure your dose details above to see results.
+              </p>
+            )}
           </div>
           
           {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 && (
