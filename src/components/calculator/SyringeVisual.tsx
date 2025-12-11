@@ -13,8 +13,8 @@ export function SyringeVisual({ syringeSize, units }: SyringeVisualProps) {
     ticks.push(i);
   }
 
-  // Numbers to display (0, 10, 20, 30, etc)
-  const labeledTicks = ticks.filter(t => t % 10 === 0);
+  // Numbers to display (0, 5, 10, 15, 20, etc)
+  const labeledTicks = ticks.filter(t => t % 5 === 0);
 
   return (
     <div className="space-y-1">
