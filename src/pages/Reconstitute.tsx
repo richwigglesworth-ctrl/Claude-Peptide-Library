@@ -1,6 +1,6 @@
 import { Layout } from "@/components/Layout";
 import { Link } from "react-router-dom";
-import { ChevronDown, Lightbulb } from "lucide-react";
+import { ArrowRight, ChevronDown, Droplets, Lightbulb } from "lucide-react";
 import { useState } from "react";
 const steps = [
   {
@@ -190,6 +190,48 @@ const WhySection = () => {
   );
 };
 
+const WaterAmountCallout = () => {
+  return (
+    <div className="bg-accent border border-primary/20 rounded-xl p-5 space-y-4">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+          <Droplets className="w-4 h-4 text-primary" />
+        </div>
+        <h2 className="font-semibold text-foreground">How Much Water Should I Add?</h2>
+      </div>
+      
+      <div className="space-y-3 pl-11">
+        <p className="text-muted-foreground">A simple rule: match your vial size.</p>
+        
+        <ul className="space-y-1 text-muted-foreground">
+          <li><strong className="text-foreground">5 mg vial</strong> → add 0.5 ml water</li>
+          <li><strong className="text-foreground">10 mg vial</strong> → add 1 ml water</li>
+          <li><strong className="text-foreground">20 mg vial</strong> → add 2 ml water</li>
+        </ul>
+        
+        <p className="text-muted-foreground">
+          You don't have to do it this way, but it makes the math easier.
+        </p>
+        
+        <div className="space-y-1 text-muted-foreground">
+          <p><strong className="text-foreground">Less water</strong> = stronger = smaller injection</p>
+          <p><strong className="text-foreground">More water</strong> = weaker = larger injection</p>
+        </div>
+      </div>
+      
+      <div className="pl-11">
+        <Link 
+          to="/" 
+          className="text-primary text-sm font-medium inline-flex items-center gap-1 hover:underline"
+        >
+          Use the Calculator to double-check
+          <ArrowRight size={14} />
+        </Link>
+      </div>
+    </div>
+  );
+};
+
 const Reconstitute = () => {
   return (
     <Layout>
@@ -207,9 +249,45 @@ const Reconstitute = () => {
         {/* Why Section */}
         <WhySection />
 
-        {/* Steps */}
+        {/* Steps 1-4 */}
         <div className="space-y-4">
-          {steps.map((step) => (
+          {steps.slice(0, 4).map((step) => (
+            <div key={step.number} className="card-section">
+              {/* Mobile: number + title inline, content full width below */}
+              <div className="md:hidden space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-7 h-7 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
+                    {step.number}
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {step.title}
+                  </h3>
+                </div>
+                <div>{step.content}</div>
+              </div>
+              
+              {/* Desktop: original side-by-side layout */}
+              <div className="hidden md:flex items-start gap-4">
+                <div className="w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
+                  {step.number}
+                </div>
+                <div className="flex-1 space-y-3">
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {step.title}
+                  </h3>
+                  {step.content}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Water Amount Callout */}
+        <WaterAmountCallout />
+
+        {/* Steps 5-9 */}
+        <div className="space-y-4">
+          {steps.slice(4).map((step) => (
             <div key={step.number} className="card-section">
               {/* Mobile: number + title inline, content full width below */}
               <div className="md:hidden space-y-3">
