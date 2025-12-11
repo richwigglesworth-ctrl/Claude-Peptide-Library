@@ -1,14 +1,278 @@
+import { useState } from "react";
 import { Layout } from "@/components/Layout";
+import { Link } from "react-router-dom";
+import { ArrowRight, AlertTriangle } from "lucide-react";
+import { SyringeSelector } from "@/components/calculator/SyringeSelector";
+import { OptionButtons } from "@/components/calculator/OptionButtons";
+import { SyringeVisual } from "@/components/calculator/SyringeVisual";
+import { WaterInfoModal } from "@/components/calculator/WaterInfoModal";
 
 const Index = () => {
+  // Syringe selection
+  const [selectedSyringe, setSelectedSyringe] = useState<number>(0.5);
+  
+  // Peptide amount
+  const [peptideAmount, setPeptideAmount] = useState<number>(10);
+  const [customPeptide, setCustomPeptide] = useState<string>("");
+  const [isPeptideCustom, setIsPeptideCustom] = useState(false);
+  
+  // Water amount
+  const [waterAmount, setWaterAmount] = useState<number>(1);
+  const [customWater, setCustomWater] = useState<string>("");
+  const [isWaterCustom, setIsWaterCustom] = useState(false);
+  
+  // Desired dose
+  const [desiredDose, setDesiredDose] = useState<number>(500);
+  const [customDose, setCustomDose] = useState<string>("");
+  const [isDoseCustom, setIsDoseCustom] = useState(false);
+  
+  // Modal state
+  const [isWaterModalOpen, setIsWaterModalOpen] = useState(false);
+
+  // Get effective values
+  const effectivePeptide = isPeptideCustom ? parseFloat(customPeptide) || 0 : peptideAmount;
+  const effectiveWater = isWaterCustom ? parseFloat(customWater) || 0 : waterAmount;
+  const effectiveDose = isDoseCustom ? parseFloat(customDose) || 0 : desiredDose;
+
+  // Calculate results
+  const concentration = effectiveWater > 0 ? effectivePeptide / effectiveWater : 0;
+  const doseInMg = effectiveDose / 1000;
+  const drawMl = concentration > 0 ? doseInMg / concentration : 0;
+  const units = drawMl * 100;
+  
+  // Check if dose exceeds syringe capacity
+  const maxUnits = selectedSyringe * 100;
+  const exceedsSyringe = units > maxUnits;
+
+  const handlePeptideSelect = (value: number | "custom") => {
+    if (value === "custom") {
+      setIsPeptideCustom(true);
+    } else {
+      setIsPeptideCustom(false);
+      setPeptideAmount(value);
+    }
+  };
+
+  const handleWaterSelect = (value: number | "custom") => {
+    if (value === "custom") {
+      setIsWaterCustom(true);
+    } else {
+      setIsWaterCustom(false);
+      setWaterAmount(value);
+    }
+  };
+
+  const handleDoseSelect = (value: number | "custom") => {
+    if (value === "custom") {
+      setIsDoseCustom(true);
+    } else {
+      setIsDoseCustom(false);
+      setDesiredDose(value);
+    }
+  };
+
   return (
     <Layout>
-      <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <h1 className="text-3xl font-semibold text-foreground mb-4">Calculator</h1>
-        <p className="text-muted-foreground text-center">
-          Peptide dosage calculator coming soon.
-        </p>
+      <div className="space-y-8">
+        {/* Beginner Banner */}
+        <div className="bg-accent rounded-xl p-4 md:p-5">
+          <p className="text-foreground">
+            First time with peptides?{" "}
+            <Link 
+              to="/reconstitute" 
+              className="text-primary font-medium inline-flex items-center gap-1 hover:underline"
+            >
+              Start with our step-by-step guide
+              <ArrowRight size={16} />
+            </Link>
+          </p>
+        </div>
+
+        {/* Section 1 - Syringe Selection */}
+        <section>
+          <h2 className="text-xl font-semibold text-foreground mb-4">
+            1. What is the total volume of your syringe?
+          </h2>
+          <SyringeSelector 
+            selected={selectedSyringe} 
+            onSelect={setSelectedSyringe} 
+          />
+        </section>
+
+        {/* Section 2 - Dose Configuration */}
+        <section>
+          <h2 className="text-xl font-semibold text-foreground mb-6">
+            2. Configure Dose Details
+          </h2>
+          
+          <div className="space-y-8">
+            {/* Peptide Vial Quantity */}
+            <div className="space-y-3">
+              <div className="flex items-start gap-4">
+                <div className="w-16 h-20 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-6 h-14 bg-primary/20 rounded-sm border-2 border-primary/40" />
+                </div>
+                <div className="flex-1 space-y-3">
+                  <h3 className="font-medium text-foreground">Peptide Vial Quantity</h3>
+                  <OptionButtons
+                    options={[
+                      { label: "5 mg", value: 5 },
+                      { label: "10 mg", value: 10 },
+                      { label: "15 mg", value: 15 },
+                      { label: "20 mg", value: 20 },
+                      { label: "Custom", value: "custom" },
+                    ]}
+                    selected={isPeptideCustom ? "custom" : peptideAmount}
+                    onSelect={handlePeptideSelect}
+                  />
+                  {isPeptideCustom && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        value={customPeptide}
+                        onChange={(e) => setCustomPeptide(e.target.value)}
+                        className="w-24 px-3 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                        placeholder="0"
+                        min="0"
+                        step="0.1"
+                      />
+                      <span className="text-muted-foreground">mg</span>
+                    </div>
+                  )}
+                  <p className="text-sm text-muted-foreground">mg = milligrams</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Bacteriostatic Water Added */}
+            <div className="space-y-3">
+              <div className="flex items-start gap-4">
+                <div className="w-16 h-20 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-12 bg-blue-100 rounded border-2 border-blue-200" />
+                </div>
+                <div className="flex-1 space-y-3">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="font-medium text-foreground">Bacteriostatic Water Added</h3>
+                    <button
+                      onClick={() => setIsWaterModalOpen(true)}
+                      className="text-sm text-primary hover:underline"
+                    >
+                      Not sure how much water to add?
+                    </button>
+                  </div>
+                  <OptionButtons
+                    options={[
+                      { label: "1 ml", value: 1 },
+                      { label: "2 ml", value: 2 },
+                      { label: "3 ml", value: 3 },
+                      { label: "5 ml", value: 5 },
+                      { label: "Custom", value: "custom" },
+                    ]}
+                    selected={isWaterCustom ? "custom" : waterAmount}
+                    onSelect={handleWaterSelect}
+                  />
+                  {isWaterCustom && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        value={customWater}
+                        onChange={(e) => setCustomWater(e.target.value)}
+                        className="w-24 px-3 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                        placeholder="0"
+                        min="0"
+                        step="0.1"
+                      />
+                      <span className="text-muted-foreground">ml</span>
+                    </div>
+                  )}
+                  <p className="text-sm text-muted-foreground">ml = milliliters</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Desired Dose */}
+            <div className="space-y-3">
+              <h3 className="font-medium text-foreground">Desired Dose</h3>
+              <OptionButtons
+                options={[
+                  { label: "100 mcg", value: 100 },
+                  { label: "250 mcg", value: 250 },
+                  { label: "500 mcg", value: 500 },
+                  { label: "1000 mcg", value: 1000 },
+                  { label: "Custom", value: "custom" },
+                ]}
+                selected={isDoseCustom ? "custom" : desiredDose}
+                onSelect={handleDoseSelect}
+              />
+              {isDoseCustom && (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    value={customDose}
+                    onChange={(e) => setCustomDose(e.target.value)}
+                    className="w-24 px-3 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                    placeholder="0"
+                    min="0"
+                    step="1"
+                  />
+                  <span className="text-muted-foreground">mcg</span>
+                </div>
+              )}
+              <div className="text-sm text-primary space-y-1">
+                <p>500 micrograms = 0.5 milligrams</p>
+                <p>1000 micrograms = 1 milligram</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Warning State */}
+        {exceedsSyringe && effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 && (
+          <div className="bg-destructive/10 border border-destructive/30 rounded-xl p-4 flex items-start gap-3">
+            <AlertTriangle className="text-destructive flex-shrink-0 mt-0.5" size={20} />
+            <p className="text-destructive text-sm">
+              Your dose requires more than your syringe can hold. Select a larger syringe or add more bacteriostatic water.
+            </p>
+          </div>
+        )}
+
+        {/* Results Section */}
+        <section className="card-section">
+          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Your Dose</p>
+          
+          {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
+            <>
+              <p className="text-lg text-foreground mb-1">
+                To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
+              </p>
+              <p className="text-2xl md:text-3xl font-bold text-primary mb-1">
+                Pull to {units.toFixed(1)} Units
+              </p>
+              <p className="text-muted-foreground mb-6">
+                ({drawMl.toFixed(3)} ml)
+              </p>
+
+              <SyringeVisual 
+                syringeSize={selectedSyringe} 
+                units={Math.min(units, maxUnits)} 
+              />
+
+              <p className="text-xs text-muted-foreground text-center mt-4">
+                Visual representation. Ensure you read your specific syringe markings carefully.
+              </p>
+            </>
+          ) : (
+            <p className="text-muted-foreground">
+              Configure your dose details above to see results.
+            </p>
+          )}
+        </section>
       </div>
+
+      <WaterInfoModal 
+        isOpen={isWaterModalOpen} 
+        onClose={() => setIsWaterModalOpen(false)} 
+      />
     </Layout>
   );
 };
