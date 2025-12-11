@@ -160,23 +160,20 @@ const Reconstitute = () => {
 
         {/* Why Section */}
         <div className="bg-accent border border-primary/20 rounded-xl p-5">
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-              <Lightbulb className="w-4 h-4 text-primary" />
-            </div>
-            <div className="space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <Lightbulb className="w-4 h-4 text-primary" />
+              </div>
               <h2 className="font-semibold text-foreground">Why do I need to do this?</h2>
-              <p className="text-muted-foreground text-sm">
-                Your peptide comes as a powder. It needs to be mixed with bacteriostatic water before you can use it. This process is called reconstitution. Once mixed, your peptide becomes a liquid you can draw into a syringe.
-              </p>
-              <Link 
-                to="/supplies" 
-                className="text-primary text-sm font-medium inline-flex items-center gap-1 hover:underline"
-              >
-                Need supplies? Check our Supplies page
-                <ArrowRight size={14} />
-              </Link>
             </div>
+            <Link 
+              to="/supplies" 
+              className="text-primary text-sm font-medium inline-flex items-center gap-1 hover:underline whitespace-nowrap"
+            >
+              Check our Supplies
+              <ArrowRight size={14} />
+            </Link>
           </div>
         </div>
 
