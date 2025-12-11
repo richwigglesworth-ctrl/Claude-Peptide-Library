@@ -241,7 +241,7 @@ const Index = () => {
 
         {/* Results Section */}
         <section className="card-section text-center">
-          <div className="flex justify-end mb-4">
+          <div className="flex justify-end mb-2">
             <Link 
               to="/reconstitute"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors"
@@ -256,11 +256,8 @@ const Index = () => {
               <p className="text-xl md:text-2xl text-foreground mb-2">
                 To have a dose of <span className="font-semibold">{effectiveDose} mcg</span>
               </p>
-              <p className="text-3xl md:text-4xl font-bold text-primary mb-2">
+              <p className="text-3xl md:text-4xl font-bold text-primary mb-4">
                 Pull to {units.toFixed(1)} Units
-              </p>
-              <p className="text-muted-foreground mb-6">
-                ({drawMl.toFixed(1)} ml)
               </p>
 
               <SyringeVisual 
