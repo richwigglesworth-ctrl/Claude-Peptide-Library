@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { Link } from "react-router-dom";
-import { ArrowRight, AlertTriangle, HelpCircle } from "lucide-react";
+import { ArrowRight, AlertTriangle, HelpCircle, Droplet } from "lucide-react";
 import { SyringeSelector } from "@/components/calculator/SyringeSelector";
 import { OptionButtons } from "@/components/calculator/OptionButtons";
 import { SyringeVisual } from "@/components/calculator/SyringeVisual";
@@ -73,9 +73,9 @@ const Index = () => {
 
   return (
     <Layout>
-      <div className="space-y-8">
+      <div className="space-y-6">
         {/* Beginner Banner */}
-        <div className="bg-accent rounded-xl p-4 md:p-5">
+        <div className="bg-accent rounded-xl p-4">
           <p className="text-foreground">
             First time with peptides?{" "}
             <Link 
@@ -88,32 +88,33 @@ const Index = () => {
           </p>
         </div>
 
-        {/* Section 1 - Syringe Selection */}
-        <section>
-          <h2 className="text-xl font-semibold text-foreground mb-4">
-            1. What is the total volume of your syringe?
-          </h2>
-          <SyringeSelector 
-            selected={selectedSyringe} 
-            onSelect={setSelectedSyringe} 
-          />
-        </section>
+        {/* Desktop Two-Column Layout / Mobile Single Column */}
+        <div className="grid grid-cols-1 lg:grid-cols-[35%_1fr] gap-6 lg:gap-8">
+          {/* Left Column - Syringe Selection */}
+          <section>
+            <h2 className="text-lg font-semibold text-foreground mb-3">
+              1. Select Your Syringe
+            </h2>
+            <SyringeSelector 
+              selected={selectedSyringe} 
+              onSelect={setSelectedSyringe} 
+            />
+          </section>
 
-        {/* Section 2 - Dose Configuration */}
-        <section>
-          <h2 className="text-xl font-semibold text-foreground mb-6">
-            2. Configure Dose Details
-          </h2>
-          
-          <div className="space-y-8">
-            {/* Peptide Vial Quantity */}
-            <div className="space-y-3">
+          {/* Right Column - Dose Configuration */}
+          <section>
+            <h2 className="text-lg font-semibold text-foreground mb-4">
+              2. Configure Dose Details
+            </h2>
+            
+            <div className="space-y-6">
+              {/* Peptide Vial Quantity */}
               <div className="flex items-start gap-4">
-                <div className="w-16 h-20 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
-                  <div className="w-6 h-14 bg-primary/20 rounded-sm border-2 border-primary/40" />
+                <div className="w-14 h-16 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-5 h-12 bg-primary/20 rounded-sm border-2 border-primary/40" />
                 </div>
-                <div className="flex-1 space-y-3">
-                  <h3 className="font-medium text-foreground">Peptide Vial Quantity</h3>
+                <div className="flex-1 space-y-2">
+                  <h3 className="font-medium text-foreground text-sm">Peptide Vial Quantity</h3>
                   <OptionButtons
                     options={[
                       { label: "5 mg", value: 5 },
@@ -131,33 +132,31 @@ const Index = () => {
                         type="number"
                         value={customPeptide}
                         onChange={(e) => setCustomPeptide(e.target.value)}
-                        className="w-24 px-3 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="w-20 px-3 py-1.5 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm"
                         placeholder="0"
                         min="0"
                         step="0.1"
                       />
-                      <span className="text-muted-foreground">mg</span>
+                      <span className="text-muted-foreground text-sm">mg</span>
                     </div>
                   )}
-                  <p className="text-sm text-muted-foreground">mg = milligrams</p>
+                  <p className="text-xs text-muted-foreground">mg = milligrams</p>
                 </div>
               </div>
-            </div>
 
-            {/* Bacteriostatic Water Added */}
-            <div className="space-y-3">
+              {/* Bacteriostatic Water Added */}
               <div className="flex items-start gap-4">
-                <div className="w-16 h-20 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
-                  <div className="w-8 h-12 bg-blue-100 rounded border-2 border-blue-200" />
+                <div className="w-14 h-16 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-7 h-10 bg-blue-100 rounded border-2 border-blue-200" />
                 </div>
-                <div className="flex-1 space-y-3">
+                <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-medium text-foreground">Bacteriostatic Water Added</h3>
+                    <h3 className="font-medium text-foreground text-sm">Bacteriostatic Water Added</h3>
                     <button
                       onClick={() => setIsWaterModalOpen(true)}
-                      className="text-sm text-primary hover:underline"
+                      className="text-xs text-primary hover:underline"
                     >
-                      Not sure how much water to add?
+                      Not sure?
                     </button>
                   </div>
                   <OptionButtons
@@ -177,54 +176,59 @@ const Index = () => {
                         type="number"
                         value={customWater}
                         onChange={(e) => setCustomWater(e.target.value)}
-                        className="w-24 px-3 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="w-20 px-3 py-1.5 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm"
                         placeholder="0"
                         min="0"
                         step="0.1"
                       />
-                      <span className="text-muted-foreground">ml</span>
+                      <span className="text-muted-foreground text-sm">ml</span>
                     </div>
                   )}
-                  <p className="text-sm text-muted-foreground">ml = milliliters</p>
+                  <p className="text-xs text-muted-foreground">ml = milliliters</p>
                 </div>
               </div>
-            </div>
 
-            {/* Desired Dose */}
-            <div className="space-y-3">
-              <h3 className="font-medium text-foreground">Desired Dose</h3>
-              <OptionButtons
-                options={[
-                  { label: "100 mcg", value: 100 },
-                  { label: "250 mcg", value: 250 },
-                  { label: "500 mcg", value: 500 },
-                  { label: "1000 mcg", value: 1000 },
-                  { label: "Custom", value: "custom" },
-                ]}
-                selected={isDoseCustom ? "custom" : desiredDose}
-                onSelect={handleDoseSelect}
-              />
-              {isDoseCustom && (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="number"
-                    value={customDose}
-                    onChange={(e) => setCustomDose(e.target.value)}
-                    className="w-24 px-3 py-2 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="0"
-                    min="0"
-                    step="1"
-                  />
-                  <span className="text-muted-foreground">mcg</span>
+              {/* Desired Dose */}
+              <div className="flex items-start gap-4">
+                <div className="w-14 h-16 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Droplet className="w-7 h-7 text-primary/50" />
                 </div>
-              )}
-              <div className="text-sm text-primary space-y-1">
-                <p>500 micrograms = 0.5 milligrams</p>
-                <p>1000 micrograms = 1 milligram</p>
+                <div className="flex-1 space-y-2">
+                  <h3 className="font-medium text-foreground text-sm">Desired Dose</h3>
+                  <OptionButtons
+                    options={[
+                      { label: "100 mcg", value: 100 },
+                      { label: "250 mcg", value: 250 },
+                      { label: "500 mcg", value: 500 },
+                      { label: "1000 mcg", value: 1000 },
+                      { label: "Custom", value: "custom" },
+                    ]}
+                    selected={isDoseCustom ? "custom" : desiredDose}
+                    onSelect={handleDoseSelect}
+                  />
+                  {isDoseCustom && (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        value={customDose}
+                        onChange={(e) => setCustomDose(e.target.value)}
+                        className="w-20 px-3 py-1.5 border border-border rounded-lg text-foreground bg-background focus:outline-none focus:ring-2 focus:ring-primary text-sm"
+                        placeholder="0"
+                        min="0"
+                        step="1"
+                      />
+                      <span className="text-muted-foreground text-sm">mcg</span>
+                    </div>
+                  )}
+                  <div className="text-xs text-primary space-y-0.5">
+                    <p>500 mcg = 0.5 mg</p>
+                    <p>1000 mcg = 1 mg</p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         {/* Warning State */}
         {exceedsSyringe && effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 && (
