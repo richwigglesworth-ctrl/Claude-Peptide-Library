@@ -6,21 +6,19 @@ const supplies = [
     name: "Insulin Syringes",
     description: "Used for mixing and drawing solution. Commonly used: 1 ml (100 unit) syringes with 29-31 gauge needles.",
     link: "#",
+    image: "/images/insulin-syringes.png",
   },
   {
     name: "Bacteriostatic Water",
     description: "Sterile water with 0.9% benzyl alcohol that prevents bacteria growth. Do not use regular water or saline.",
     link: "#",
+    image: "/images/bacteriostatic-water.png",
   },
   {
     name: "Alcohol Wipes",
     description: "Used to sterilize vial tops before each use. Standard 70% isopropyl alcohol prep pads work well.",
     link: "#",
-  },
-  {
-    name: "Sharps Container",
-    description: "For safe disposal of used syringes and needles. Never throw loose needles in regular trash.",
-    link: "#",
+    image: "/images/alcohol-wipes.png",
   },
 ];
 
@@ -31,7 +29,7 @@ const Supplies = () => {
         {/* Header */}
         <header className="text-center">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            Supplies You'll Need
+            Just Supplies
           </h1>
           <p className="text-muted-foreground">
             Everything required to reconstitute and prepare your peptides for research
@@ -45,9 +43,13 @@ const Supplies = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {supplies.map((supply) => (
             <div key={supply.name} className="card-section flex flex-col">
-              {/* Placeholder Image */}
-              <div className="w-full h-40 bg-muted rounded-lg mb-4 flex items-center justify-center">
-                <span className="text-muted-foreground text-sm">Image placeholder</span>
+              {/* Product Image */}
+              <div className="w-full h-40 bg-muted rounded-lg mb-4 overflow-hidden">
+                <img 
+                  src={supply.image} 
+                  alt={supply.name}
+                  className="w-full h-full object-cover"
+                />
               </div>
               
               {/* Content */}
