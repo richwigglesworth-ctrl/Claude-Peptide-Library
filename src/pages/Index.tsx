@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { Link } from "react-router-dom";
-import { ArrowRight, AlertTriangle } from "lucide-react";
+import { ArrowRight, AlertTriangle, HelpCircle } from "lucide-react";
 import { SyringeSelector } from "@/components/calculator/SyringeSelector";
 import { OptionButtons } from "@/components/calculator/OptionButtons";
 import { SyringeVisual } from "@/components/calculator/SyringeVisual";
@@ -238,7 +238,16 @@ const Index = () => {
 
         {/* Results Section */}
         <section className="card-section">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Your Dose</p>
+          <div className="flex items-start justify-between mb-2">
+            <p className="text-xs uppercase tracking-wider text-muted-foreground">Your Dose</p>
+            <Link 
+              to="/reconstitute"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-primary bg-accent border border-primary/20 rounded-full hover:bg-primary/10 transition-colors"
+            >
+              <HelpCircle size={14} />
+              Need a Tutorial?
+            </Link>
+          </div>
           
           {effectiveDose > 0 && effectiveWater > 0 && effectivePeptide > 0 ? (
             <>
@@ -249,7 +258,7 @@ const Index = () => {
                 Pull to {units.toFixed(1)} Units
               </p>
               <p className="text-muted-foreground mb-6">
-                ({drawMl.toFixed(3)} ml)
+                ({drawMl.toFixed(1)} ml)
               </p>
 
               <SyringeVisual 

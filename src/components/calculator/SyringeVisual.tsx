@@ -5,41 +5,82 @@ interface SyringeVisualProps {
 
 export function SyringeVisual({ syringeSize, units }: SyringeVisualProps) {
   const maxUnits = syringeSize * 100;
-  const tickInterval = 5;
+  const fillPercentage = Math.min((units / maxUnits) * 100, 100);
+
+  // Generate all tick marks
   const ticks: number[] = [];
-  
-  for (let i = 0; i <= maxUnits; i += tickInterval) {
+  for (let i = 0; i <= maxUnits; i++) {
     ticks.push(i);
   }
 
-  const fillPercentage = Math.min((units / maxUnits) * 100, 100);
+  // Numbers to display (0, 10, 20, 30, etc)
+  const labeledTicks = ticks.filter(t => t % 10 === 0);
 
   return (
-    <div className="space-y-2">
-      {/* Syringe visual */}
-      <div className="relative h-10 bg-muted rounded-full overflow-hidden border border-border">
+    <div className="space-y-1">
+      {/* Syringe body */}
+      <div className="relative bg-muted rounded-lg border border-border overflow-hidden" style={{ height: '60px' }}>
+        {/* Blue fill */}
         <div 
-          className="absolute left-0 top-0 bottom-0 bg-primary/30 transition-all duration-300"
+          className="absolute left-0 top-0 bottom-0 bg-primary/25 transition-all duration-300"
           style={{ width: `${fillPercentage}%` }}
         />
-        {/* Tick marks */}
-        <div className="absolute inset-0 flex">
-          {ticks.map((tick, index) => (
-            <div
-              key={tick}
-              className="flex-1 border-r border-border/50 last:border-r-0"
-            />
-          ))}
+        
+        {/* Tick marks container */}
+        <div className="absolute inset-0 flex items-end">
+          {ticks.map((tick) => {
+            const position = (tick / maxUnits) * 100;
+            const isMajor = tick % 5 === 0;
+            const isLabeled = tick % 10 === 0;
+            
+            return (
+              <div
+                key={tick}
+                className="absolute bottom-0"
+                style={{ left: `${position}%` }}
+              >
+                <div 
+                  className={`w-px ${
+                    isLabeled 
+                      ? 'h-5 bg-foreground/70' 
+                      : isMajor 
+                        ? 'h-3.5 bg-foreground/50' 
+                        : 'h-2 bg-foreground/30'
+                  }`}
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Draw point indicator */}
+        <div 
+          className="absolute top-0 bottom-0 flex flex-col items-center justify-between transition-all duration-300"
+          style={{ left: `${fillPercentage}%`, transform: 'translateX(-50%)' }}
+        >
+          {/* Top triangle marker */}
+          <div className="w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-primary" />
+          {/* Vertical line */}
+          <div className="flex-1 w-0.5 bg-primary" />
+          {/* Bottom triangle marker */}
+          <div className="w-0 h-0 border-l-[6px] border-r-[6px] border-b-[8px] border-l-transparent border-r-transparent border-b-primary" />
         </div>
       </div>
       
       {/* Scale numbers */}
-      <div className="flex justify-between text-xs text-muted-foreground px-1">
-        {ticks.filter((_, i) => i % 2 === 0 || ticks.length <= 10).map((tick) => (
-          <span key={tick} className="w-6 text-center first:text-left last:text-right">
-            {tick}
-          </span>
-        ))}
+      <div className="relative h-5">
+        {labeledTicks.map((tick) => {
+          const position = (tick / maxUnits) * 100;
+          return (
+            <span 
+              key={tick} 
+              className="absolute text-xs text-muted-foreground transform -translate-x-1/2"
+              style={{ left: `${position}%` }}
+            >
+              {tick}
+            </span>
+          );
+        })}
       </div>
     </div>
   );
