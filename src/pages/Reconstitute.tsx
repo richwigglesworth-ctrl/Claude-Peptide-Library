@@ -180,16 +180,18 @@ const Reconstitute = () => {
         {/* Steps */}
         <div className="space-y-4">
           {steps.map((step) => (
-            <div key={step.number} className="card-section space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-7 h-7 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-semibold text-sm flex-shrink-0">
+            <div key={step.number} className="card-section">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">
                   {step.number}
                 </div>
-                <h3 className="text-lg font-semibold text-foreground">
-                  {step.title}
-                </h3>
+                <div className="flex-1 space-y-3">
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {step.title}
+                  </h3>
+                  {step.content}
+                </div>
               </div>
-              {step.content}
             </div>
           ))}
         </div>
