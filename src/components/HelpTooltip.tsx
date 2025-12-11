@@ -12,10 +12,10 @@ export function HelpTooltip({ content }: HelpTooltipProps) {
     <div className="relative inline-block">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-muted text-muted-foreground hover:bg-primary/20 hover:text-primary transition-colors ml-1"
+        className="inline-flex items-center justify-center text-primary/60 hover:text-primary transition-colors ml-1"
         aria-label="More info"
       >
-        <HelpCircle size={12} />
+        <HelpCircle size={16} />
       </button>
       
       {isOpen && (
