@@ -105,6 +105,10 @@ const faqData: FAQSection[] = [
     title: "Troubleshooting",
     faqs: [
       {
+        question: "Why isn't my syringe filling up?",
+        answer: "Vials are vacuum-sealed, which creates resistance. You need to add air to create pressure. Remove the needle, pull back the plunger to fill it with air, reinsert the needle, push the air into the vial, then try drawing again. The air creates pressure that pushes the liquid out."
+      },
+      {
         question: "What if my peptide won't dissolve?",
         answer: "Be patient. Some peptides take 10-30 minutes to fully dissolve. Gently swirl (don't shake) every few minutes. If it still won't dissolve after 30 minutes, there may be an issue with the peptide."
       },
