@@ -71,10 +71,16 @@ export function SyringeVisual({ syringeSize, units }: SyringeVisualProps) {
       <div className="relative h-5">
         {labeledTicks.map((tick) => {
           const position = (tick / maxUnits) * 100;
+          // For 1.0ml syringe, hide every-5 labels on mobile (show only 0, 10, 20, etc.)
+          const isEveryTen = tick % 10 === 0;
+          const hideOnMobile = syringeSize === 1.0 && !isEveryTen;
+          
           return (
             <span 
               key={tick} 
-              className="absolute text-xs text-muted-foreground transform -translate-x-1/2"
+              className={`absolute text-xs text-muted-foreground transform -translate-x-1/2 ${
+                hideOnMobile ? 'hidden md:inline' : ''
+              }`}
               style={{ left: `${position}%` }}
             >
               {tick}
