@@ -27,7 +27,7 @@ export function HelpTooltip({ content }: HelpTooltipProps) {
           />
           
           {/* Tooltip */}
-          <div className="absolute z-50 left-0 top-full mt-2 w-64 p-3 bg-background border border-border rounded-lg shadow-lg">
+          <div className="absolute z-50 left-0 top-full mt-2 w-64 p-3 bg-popover border border-border rounded-lg shadow-lg">
             <button
               onClick={() => setIsOpen(false)}
               className="absolute top-2 right-2 text-muted-foreground hover:text-foreground"

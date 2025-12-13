@@ -19,7 +19,7 @@ export function SyringeVisual({ syringeSize, units }: SyringeVisualProps) {
   return (
     <div className="space-y-1">
       {/* Syringe body */}
-      <div className="relative bg-muted rounded-lg border border-border overflow-hidden" style={{ height: '60px' }}>
+      <div className="relative bg-secondary rounded-lg border border-border overflow-hidden" style={{ height: '60px' }}>
         {/* Blue fill */}
         <div 
           className="absolute left-0 top-0 bottom-0 bg-primary/25 transition-all duration-300"
