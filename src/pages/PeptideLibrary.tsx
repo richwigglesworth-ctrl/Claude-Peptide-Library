@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, LayoutGrid, List, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type Category = "All" | "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery";
@@ -50,7 +50,7 @@ const peptides: Peptide[] = [
 export default function PeptideLibrary() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<Category>("All");
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  
 
   const filteredPeptides = useMemo(() => {
     return peptides.filter((peptide) => {
@@ -82,44 +82,21 @@ export default function PeptideLibrary() {
           />
         </div>
 
-        {/* Category Filter & View Toggle */}
-        <div className="flex items-start justify-between gap-2 mb-6">
-          <div className="flex flex-wrap gap-1.5 flex-1">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-2.5 py-1 text-xs sm:text-sm font-medium rounded-full transition-colors whitespace-nowrap ${
-                  selectedCategory === category
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:bg-muted/80"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1 bg-muted rounded-lg p-1 shrink-0">
+        {/* Category Filter */}
+        <div className="flex flex-wrap gap-1.5 mb-6">
+          {categories.map((category) => (
             <button
-              onClick={() => setViewMode("grid")}
-              className={`p-1.5 sm:p-2 rounded-md transition-colors ${
-                viewMode === "grid" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
+              key={category}
+              onClick={() => setSelectedCategory(category)}
+              className={`px-2.5 py-1 text-xs sm:text-sm font-medium rounded-full transition-colors whitespace-nowrap ${
+                selectedCategory === category
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground hover:bg-muted/80"
               }`}
-              aria-label="Grid view"
             >
-              <LayoutGrid className="h-4 w-4" />
+              {category}
             </button>
-            <button
-              onClick={() => setViewMode("list")}
-              className={`p-1.5 sm:p-2 rounded-md transition-colors ${
-                viewMode === "list" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
-              aria-label="List view"
-            >
-              <List className="h-4 w-4" />
-            </button>
-          </div>
+          ))}
         </div>
 
         {/* Results Count */}
@@ -128,68 +105,33 @@ export default function PeptideLibrary() {
         </p>
 
         {/* Grid View */}
-        {viewMode === "grid" && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {filteredPeptides.map((peptide) => (
-              <Link
-                key={peptide.slug}
-                to={`/peptides/${peptide.slug}`}
-                className="bg-card border border-border rounded-xl p-4 hover:shadow-md transition-shadow group"
-              >
-                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                  {peptide.name}
-                </h3>
-                <div className="flex flex-wrap gap-1 mb-3">
-                  {peptide.categories.map((cat) => (
-                    <span
-                      key={cat}
-                      className="text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full"
-                    >
-                      {cat}
-                    </span>
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{peptide.description}</p>
-                <span className="text-sm text-primary font-medium inline-flex items-center gap-1">
-                  Learn More <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {/* List View */}
-        {viewMode === "list" && (
-          <div className="flex flex-col gap-2">
-            {filteredPeptides.map((peptide) => (
-              <Link
-                key={peptide.slug}
-                to={`/peptides/${peptide.slug}`}
-                className="bg-card border border-border rounded-lg px-4 py-3 hover:shadow-md transition-shadow flex items-center justify-between gap-4 group"
-              >
-                <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors whitespace-nowrap">
-                    {peptide.name}
-                  </h3>
-                  <div className="hidden sm:flex flex-wrap gap-1">
-                    {peptide.categories.map((cat) => (
-                      <span
-                        key={cat}
-                        className="text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full"
-                      >
-                        {cat}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-sm text-muted-foreground truncate hidden md:block">{peptide.description}</p>
-                </div>
-                <span className="text-sm text-primary font-medium inline-flex items-center gap-1 shrink-0">
-                  Learn More <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {filteredPeptides.map((peptide) => (
+            <Link
+              key={peptide.slug}
+              to={`/peptides/${peptide.slug}`}
+              className="bg-card border border-border rounded-xl p-4 hover:shadow-md transition-shadow group"
+            >
+              <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                {peptide.name}
+              </h3>
+              <div className="flex flex-wrap gap-1 mb-3">
+                {peptide.categories.map((cat) => (
+                  <span
+                    key={cat}
+                    className="text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full"
+                  >
+                    {cat}
+                  </span>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{peptide.description}</p>
+              <span className="text-sm text-primary font-medium inline-flex items-center gap-1">
+                Learn More <ArrowRight className="h-3 w-3" />
+              </span>
+            </Link>
+          ))}
+        </div>
 
         {/* Empty State */}
         {filteredPeptides.length === 0 && (
