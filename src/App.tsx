@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Reconstitute from "./pages/Reconstitute";
 import PeptideLibrary from "./pages/PeptideLibrary";
+import PeptideDetail from "./pages/PeptideDetail";
 import Supplies from "./pages/Supplies";
 import FAQs from "./pages/FAQs";
 import NotFound from "./pages/NotFound";
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/reconstitute" element={<Reconstitute />} />
           <Route path="/peptides" element={<PeptideLibrary />} />
+          <Route path="/peptides/:slug" element={<PeptideDetail />} />
           <Route path="/supplies" element={<Supplies />} />
           <Route path="/faqs" element={<FAQs />} />
           <Route path="*" element={<NotFound />} />
