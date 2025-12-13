@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 const navItems = [
   { label: "Calculator", path: "/" },
   { label: "How to Reconstitute", path: "/reconstitute" },
+  { label: "Peptide Library", path: "/peptides" },
   { label: "Supplies", path: "/supplies" },
   { label: "FAQs", path: "/faqs" },
 ];
