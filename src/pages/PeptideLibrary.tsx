@@ -83,13 +83,13 @@ export default function PeptideLibrary() {
         </div>
 
         {/* Category Filter & View Toggle */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex items-start justify-between gap-2 mb-6">
+          <div className="flex flex-wrap gap-1.5 flex-1">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-3 py-1.5 text-sm font-medium rounded-full transition-colors ${
+                className={`px-2.5 py-1 text-xs sm:text-sm font-medium rounded-full transition-colors whitespace-nowrap ${
                   selectedCategory === category
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -100,10 +100,10 @@ export default function PeptideLibrary() {
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-muted rounded-lg p-1">
+          <div className="flex items-center gap-1 bg-muted rounded-lg p-1 shrink-0">
             <button
               onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-md transition-colors ${
+              className={`p-1.5 sm:p-2 rounded-md transition-colors ${
                 viewMode === "grid" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
               aria-label="Grid view"
@@ -112,7 +112,7 @@ export default function PeptideLibrary() {
             </button>
             <button
               onClick={() => setViewMode("list")}
-              className={`p-2 rounded-md transition-colors ${
+              className={`p-1.5 sm:p-2 rounded-md transition-colors ${
                 viewMode === "list" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
               aria-label="List view"
