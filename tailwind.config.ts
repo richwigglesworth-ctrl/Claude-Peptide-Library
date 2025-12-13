@@ -60,6 +60,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        syringe: {
+          bg: "hsl(var(--syringe-bg))",
+          fill: "hsl(var(--syringe-fill))",
+          scale: "hsl(var(--syringe-scale))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
