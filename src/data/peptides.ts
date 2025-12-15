@@ -1,4 +1,4 @@
-export type Category = "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery";
+export type Category = "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery" | "Sexual Health";
 
 export interface ResearchSource {
   citation: string;
@@ -241,34 +241,88 @@ export const peptideData: Record<string, PeptideData> = {
     mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
   },
   "mots-c": {
-    name: "MOTS-C",
+    name: "MOTS-c",
     slug: "mots-c",
-    aliases: "Mitochondrial ORF of the 12S rRNA Type-C",
-    categories: ["Energy", "Weight Loss"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Mitochondrial Open Reading Frame of the 12S rRNA Type-c, Mitochondrial-Derived Peptide MOTS-c",
+    categories: ["Anti-Aging", "Energy", "Weight Loss"],
+    overview: "MOTS-c is a 16-amino acid peptide encoded by the mitochondrial genome within the 12S rRNA gene. Discovered in 2015, it represents a paradigm shift in understanding mitochondrial function—revealing that mitochondria can produce hormone-like signals that regulate metabolism throughout the body. MOTS-c levels decline with age and increase naturally during exercise.",
+    researchPoints: [
+      "Potential to improve insulin sensitivity and metabolic function",
+      "Studied as an exercise mimetic—may replicate some exercise benefits",
+      "May enhance physical capacity and exercise performance",
+      "Potential to support healthy aging and metabolic homeostasis"
+    ],
+    protocols: { amount: "5-10 mg per dose", frequency: "3-5 times weekly", duration: "4-12 weeks", vialSizes: "5mg, 10mg" },
+    mechanism: "MOTS-c is translated exclusively in the cytoplasm from mitochondrial RNA that has been exported from the mitochondria. Under resting conditions, MOTS-c localizes to mitochondria, but during metabolic stress it translocates to the nucleus where it can regulate gene expression.\n\nResearch shows MOTS-c targets skeletal muscle metabolism and can regulate over 175 nuclear genes related to metabolism and proteostasis. It influences the folate cycle and de novo purine biosynthesis pathway, affecting AMPK activation. Studies in mice demonstrate that MOTS-c treatment improves physical capacity at all ages—young, middle-aged, and old—and can enhance metabolic fitness even when treatment begins late in life.\n\nIn humans, exercise increases endogenous MOTS-c expression approximately 12-fold in skeletal muscle, suggesting it may be part of the beneficial signaling cascade that occurs during physical activity. MOTS-c levels have been found to decline with age and are lower in individuals with obesity and type 2 diabetes.",
+    researchSources: [
+      { citation: "MOTS-c is an Exercise-Induced Mitochondrial-Encoded Regulator of Age-Dependent Physical Decline", pubmedId: "33473109" },
+      { citation: "The Mitochondrial-Derived Peptide MOTS-c Promotes Metabolic Homeostasis", pubmedId: "25738459" },
+      { citation: "MOTS-c: A Novel Mitochondrial-Derived Peptide Regulating Muscle and Fat Metabolism", pubmedId: "27216708" },
+      { citation: "Mitochondrial-Derived Peptides and Exercise", pubmedId: "34520826" }
+    ]
   },
   "nad": {
     name: "NAD+",
     slug: "nad",
-    aliases: "Nicotinamide Adenine Dinucleotide",
-    categories: ["Energy", "Anti-Aging", "Cognitive"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Nicotinamide Adenine Dinucleotide, NAD",
+    categories: ["Anti-Aging", "Energy"],
+    overview: "NAD+ is a coenzyme found in all living cells that is essential for hundreds of metabolic processes. It plays critical roles in energy production, DNA repair, and cellular signaling. NAD+ levels decline significantly with age—by as much as 50% between young adulthood and middle age—which has made NAD+ supplementation a major focus of longevity research.",
+    researchPoints: [
+      "Potential to support cellular energy production and metabolism",
+      "May support healthy aging and longevity pathways",
+      "Studied for DNA repair and sirtuin enzyme activation",
+      "Potential to improve mitochondrial function"
+    ],
+    protocols: { amount: "50-250 mg per dose (as NAD+ or precursors NMN/NR)", frequency: "Once daily", duration: "8-12 weeks or ongoing", vialSizes: "50mg, 100mg, 500mg (injectable); various oral forms" },
+    mechanism: "NAD+ serves as a coenzyme in redox reactions essential for cellular energy production through glycolysis and the electron transport chain. Beyond energy metabolism, NAD+ is consumed by several important enzyme families including sirtuins (SIRT1-7), PARPs (poly ADP-ribose polymerases), and CD38.\n\nSirtuins are NAD+-dependent enzymes that regulate metabolism, inflammation, DNA repair, and stress resistance—processes central to healthy aging. When NAD+ levels decline, sirtuin activity decreases, potentially contributing to age-related dysfunction. PARPs use NAD+ for DNA repair, which is crucial for maintaining genomic stability.\n\nResearch demonstrates that NAD+ levels decline with age in multiple tissues. Supplementation with NAD+ precursors like nicotinamide mononucleotide (NMN) or nicotinamide riboside (NR) has been shown to elevate NAD+ levels in humans. Clinical trials have shown these supplements are well-tolerated and can successfully raise blood NAD+ concentrations, though research on functional outcomes in humans is still developing.",
+    researchSources: [
+      { citation: "NAD+ Metabolism and Its Roles in Cellular Processes During Ageing", pubmedId: "33353981" },
+      { citation: "Chronic Nicotinamide Mononucleotide Supplementation Elevates Blood NAD+ Levels", pubmedId: "35927255" },
+      { citation: "NAD+ Biosynthesis, Aging, and Disease", pubmedId: "29211057" },
+      { citation: "Dietary Supplementation With NAD+-Boosting Compounds in Humans", pubmedId: "37068054" }
+    ]
+  },
+  "pe-22-28": {
+    name: "PE-22-28",
+    slug: "pe-22-28",
+    aliases: "Spadin Analog, Mini-Spadin",
+    categories: ["Cognitive", "Anti-Aging"],
+    overview: "PE-22-28 is a synthetic 7-amino acid peptide derived from Spadin, a naturally occurring peptide in the body. It was developed as a more potent and stable version of Spadin for research into mood and cognitive function. PE-22-28 works by blocking TREK-1 potassium channels, a novel target that has been linked to mood regulation.",
+    researchPoints: [
+      "Potential mood-supporting and antidepressant-like effects",
+      "May promote neurogenesis (new neuron formation)",
+      "Studied for faster onset of action compared to traditional approaches",
+      "Potential cognitive enhancement properties"
+    ],
+    protocols: { amount: "50-200 mcg per dose", frequency: "Once daily", duration: "2-4 weeks", vialSizes: "5mg, 10mg" },
+    mechanism: "PE-22-28 is a shortened analog of Spadin, which was discovered as a naturally occurring peptide released during the processing of the sortilin receptor. The original Spadin (PE 12-28) was found to block TREK-1 potassium channels, and PE-22-28 was developed to improve upon its properties.\n\nTREK-1 is a two-pore domain potassium channel highly expressed in brain regions involved in mood regulation, including the prefrontal cortex, hippocampus, and dorsal raphe nucleus. Research has shown that mice lacking TREK-1 display a depression-resistant phenotype, similar to the effects of antidepressant treatment.\n\nPE-22-28 displays approximately 300-500 times higher affinity for TREK-1 compared to the original Spadin (IC50 of 0.12 nM vs 40-60 nM). In research models, PE-22-28 demonstrated antidepressant-like effects within 4 days of treatment—much faster than traditional compounds that typically require weeks to show effects. Studies also show it promotes hippocampal neurogenesis and increases serotonin neuron activity without the side effects associated with blocking other TREK-1 functions.",
+    researchSources: [
+      { citation: "Shortened Spadin Analogs Display Better TREK-1 Inhibition and Antidepressant Activity", pubmedId: "28955242" },
+      { citation: "Spadin, a Sortilin-Derived Peptide Targeting TREK-1 Channels", pubmedId: "20405001" },
+      { citation: "Spadin as a New Antidepressant: Absence of TREK-1-Related Side Effects", pubmedId: "21807005" },
+      { citation: "Fighting Against Depression with TREK-1 Blockers: A Focus on Spadin", pubmedId: "30291907" }
+    ]
   },
   "pt-141": {
     name: "PT-141",
     slug: "pt-141",
-    aliases: "Bremelanotide",
-    categories: ["Energy"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Bremelanotide, Vyleesi",
+    categories: ["Sexual Health"],
+    overview: "PT-141 (Bremelanotide) is a synthetic peptide derived from Melanotan II that acts on melanocortin receptors in the brain. Unlike other treatments that work on the vascular system, PT-141 works through the central nervous system to influence sexual desire and arousal. It received FDA approval in 2019 for hypoactive sexual desire disorder in premenopausal women.",
+    researchPoints: [
+      "Potential to increase sexual desire and arousal",
+      "Works through central nervous system pathways",
+      "Studied in both men and women for sexual function",
+      "May benefit those who don't respond to other approaches"
+    ],
+    protocols: { amount: "1-2 mg per dose", frequency: "As needed, at least 45 minutes before activity", duration: "As needed (not recommended more than once in 24 hours or more than 8 doses per month)", vialSizes: "10mg" },
+    mechanism: "PT-141 is the carboxylated metabolite of Melanotan II and acts as an agonist at melanocortin receptors, particularly MC3R and MC4R, which are expressed primarily in the central nervous system. The MC4R receptor in the medial preoptic area of the hypothalamus appears to be the primary target relevant to sexual function.\n\nUnlike PDE5 inhibitors that work on blood flow, PT-141 works through brain pathways. When administered, it activates melanocortin signaling in the hypothalamus, which influences dopaminergic and oxytocinergic pathways involved in sexual arousal and desire.\n\nClinical trials demonstrated that PT-141 increased desire, arousal, and satisfaction in women with hypoactive sexual desire disorder. In men, studies have shown it can induce erections even in those who did not respond to sildenafil. Common side effects include nausea, flushing, and headache, which are typically transient.",
+    researchSources: [
+      { citation: "Bremelanotide for Female Sexual Dysfunctions in Premenopausal Women", pubmedId: "31141934" },
+      { citation: "Melanocortin Receptor Agonists and Antagonists: Discovery, Development and Therapeutic Applications", pubmedId: "16719540" },
+      { citation: "Bremelanotide: New Drug for Hypoactive Sexual Desire Disorder", pubmedId: "31313573" },
+      { citation: "PT-141: A Melanocortin Agonist for the Treatment of Sexual Dysfunction", pubmedId: "17162580" }
+    ]
   },
   "retatrutide": {
     name: "Retatrutide",
