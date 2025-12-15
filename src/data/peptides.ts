@@ -1,4 +1,4 @@
-export type Category = "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery" | "Sexual Health";
+export type Category = "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery" | "Sexual Health" | "Growth Hormone";
 
 export interface ResearchSource {
   citation: string;
@@ -337,41 +337,86 @@ export const peptideData: Record<string, PeptideData> = {
   "selank": {
     name: "Selank",
     slug: "selank",
-    aliases: "TP-7",
-    categories: ["Cognitive", "Immune"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "TP-7, Selanc",
+    categories: ["Cognitive", "Anti-Aging"],
+    overview: "Selank is a synthetic heptapeptide (Thr-Lys-Pro-Arg-Pro-Gly-Pro) developed by the Institute of Molecular Genetics in Russia. It is derived from tuftsin, a naturally occurring immunomodulatory peptide found in the body. Selank has been approved in Russia for the treatment of anxiety and as a nootropic, offering anxiolytic effects comparable to benzodiazepines but without sedation or addiction potential.",
+    researchPoints: [
+      "Potential anxiolytic (anti-anxiety) effects without sedation",
+      "May enhance cognitive function and memory",
+      "Studied for nootropic and neuroprotective properties",
+      "Potential immunomodulatory effects"
+    ],
+    protocols: { amount: "250-500 mcg per dose", frequency: "1-3 times daily", duration: "2-4 weeks", vialSizes: "5mg, 10mg" },
+    mechanism: "Selank exerts its effects through multiple mechanisms involving the GABAergic, serotonergic, and dopaminergic neurotransmitter systems. Research suggests that one of its primary anti-anxiety mechanisms involves allosteric modulation of GABA-A receptors, similar to benzodiazepines but without causing dependence or sedation.\n\nStudies show that Selank influences the expression of over 45 genes involved in neurotransmission within the first hour after administration. It has been shown to rapidly elevate brain-derived neurotrophic factor (BDNF) expression in the hippocampus, which supports neuroplasticity and cognitive function.\n\nClinical trials in patients with generalized anxiety disorder showed anxiolytic effects comparable to the benzodiazepine medazepam, but Selank also demonstrated antiasthenic and psychostimulant properties not seen with traditional anxiolytics. Research also indicates Selank modulates enkephalin levels and may protect against ethanol-induced memory impairment by regulating BDNF in the hippocampus and prefrontal cortex.",
+    researchSources: [
+      { citation: "Peptide-Based Anxiolytics: Molecular Aspects of Selank Biological Activity", pubmedId: "30255741" },
+      { citation: "Selank Administration Affects Expression of GABAergic Neurotransmission Genes", pubmedId: "26793293" },
+      { citation: "Efficacy of Selank in Therapy of Generalized Anxiety Disorders", pubmedId: "18454096" },
+      { citation: "Selank Protects Against Ethanol-Induced Memory Impairment", pubmedId: "31625062" }
+    ]
   },
   "semaglutide": {
     name: "Semaglutide",
     slug: "semaglutide",
-    aliases: "Ozempic, Wegovy",
+    aliases: "Ozempic, Wegovy, Rybelsus",
     categories: ["Weight Loss"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    overview: "Semaglutide is a glucagon-like peptide-1 (GLP-1) receptor agonist that has revolutionized the treatment of type 2 diabetes and obesity. Originally developed for diabetes management, it gained widespread attention for its significant weight loss effects. Semaglutide is FDA-approved and available as both injectable (Ozempic, Wegovy) and oral (Rybelsus) formulations.",
+    researchPoints: [
+      "Significant weight reduction—up to 15% of body weight in studies",
+      "Improved blood sugar control and insulin sensitivity",
+      "May reduce cardiovascular risk factors",
+      "Appetite suppression and increased satiety"
+    ],
+    protocols: { amount: "0.25-2.4 mg per dose (escalating)", frequency: "Once weekly (injectable) or once daily (oral)", duration: "Ongoing treatment", vialSizes: "Multi-dose pens (0.25mg, 0.5mg, 1mg, 2.4mg)" },
+    mechanism: "Semaglutide mimics the action of the naturally occurring incretin hormone GLP-1, which is released from the intestines after eating. It binds to GLP-1 receptors throughout the body, producing multiple effects that benefit metabolism and weight management.\n\nIn the pancreas, semaglutide stimulates glucose-dependent insulin secretion while suppressing glucagon release, which helps control blood sugar. In the brain, it acts on the hypothalamus to reduce appetite and increase feelings of fullness. It also slows gastric emptying, which prolongs satiety after meals.\n\nThe STEP clinical trials demonstrated that semaglutide 2.4 mg weekly produced average weight loss of approximately 15% over 68 weeks in people with obesity. The SELECT trial showed that semaglutide also reduces cardiovascular events in people with obesity and established cardiovascular disease, even without diabetes. Common side effects include nausea, which typically diminishes over time with dose escalation.",
+    researchSources: [
+      { citation: "Semaglutide, a GLP-1 Receptor Agonist with Cardiovascular Benefits", pubmedId: "34973226" },
+      { citation: "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes", pubmedId: "37952131" },
+      { citation: "Weight Loss and Maintenance with GLP-1 Receptor Agonists", pubmedId: "33977495" },
+      { citation: "Oral Semaglutide: The First Ingestible GLP-1 Receptor Agonist", pubmedId: "34576096" }
+    ]
   },
   "semax": {
     name: "Semax",
     slug: "semax",
-    categories: ["Cognitive", "Energy"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "ACTH(4-7)-PGP, Semax Peptide",
+    categories: ["Cognitive", "Anti-Aging"],
+    overview: "Semax is a synthetic heptapeptide (Met-Glu-His-Phe-Pro-Gly-Pro) derived from the 4-10 fragment of adrenocorticotropic hormone (ACTH). Developed in Russia, it is approved there for treatment of stroke, cognitive disorders, and immune support. Semax is on the Russian List of Vital & Essential Drugs and has been extensively studied for its nootropic and neuroprotective properties.",
+    researchPoints: [
+      "Potential cognitive enhancement and memory improvement",
+      "May support neuroprotection and brain recovery",
+      "Studied for increasing BDNF levels in the brain",
+      "Potential to modulate dopamine and serotonin systems"
+    ],
+    protocols: { amount: "200-600 mcg per dose", frequency: "1-3 times daily", duration: "10-14 days, with breaks", vialSizes: "3mg, 5mg" },
+    mechanism: "Semax rapidly increases levels of brain-derived neurotrophic factor (BDNF) and its receptor TrkB in the hippocampus—the brain region critical for memory and learning. A single application can produce a 1.4-fold increase in BDNF protein levels and a 3-fold increase in BDNF mRNA expression.\n\nResearch demonstrates that Semax activates both serotonergic and dopaminergic brain systems. It increases serotonin metabolite (5-HIAA) levels in the striatum and can enhance the effects of dopamine-releasing compounds on locomotor activity. Unlike ACTH itself, Semax lacks hormonal activity and does not affect cortisol levels.\n\nStudies show Semax-treated animals demonstrate a distinct increase in conditioned avoidance reactions, indicating improved learning. The peptide also shows neuroprotective properties in models of cerebral ischemia and has been studied for its potential to affect amyloid-beta aggregation, which is relevant to Alzheimer's disease research.",
+    researchSources: [
+      { citation: "Semax Regulates BDNF and TrkB Expression in Rat Hippocampus", pubmedId: "16996037" },
+      { citation: "Semax Activates Dopaminergic and Serotoninergic Systems in Rodents", pubmedId: "16132106" },
+      { citation: "Semax Binds Specifically and Increases BDNF in Rat Basal Forebrain", pubmedId: "16635254" },
+      { citation: "Semax Affects Copper-Induced Amyloid Aggregation", pubmedId: "35044740" }
+    ]
   },
   "sermorelin": {
     name: "Sermorelin",
     slug: "sermorelin",
-    aliases: "GRF 1-29",
-    categories: ["Anti-Aging", "Sleep"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "GHRH(1-29), Geref, GRF 1-29",
+    categories: ["Growth Hormone", "Anti-Aging"],
+    overview: "Sermorelin is a synthetic 29-amino acid peptide that represents the biologically active portion of growth hormone-releasing hormone (GHRH). It was FDA-approved in 1997 for diagnosing and treating growth hormone deficiency in children. Unlike synthetic HGH, Sermorelin works by stimulating the pituitary gland to produce and release the body's own growth hormone naturally.",
+    researchPoints: [
+      "Stimulates natural growth hormone production",
+      "May support improved body composition",
+      "Potential anti-aging and regenerative effects",
+      "Preserves pituitary function and natural GH pulsatility"
+    ],
+    protocols: { amount: "200-300 mcg per dose", frequency: "Once daily, typically at bedtime", duration: "3-6 months", vialSizes: "3mg, 6mg, 9mg" },
+    mechanism: "Sermorelin binds to GHRH receptors on somatotroph cells in the anterior pituitary gland. This activates intracellular signaling cascades—primarily the cAMP pathway—that stimulate both the synthesis and pulsatile release of endogenous growth hormone.\n\nUnlike direct HGH administration, Sermorelin preserves the body's natural feedback mechanisms. Its effects are regulated by somatostatin, the inhibitory hormone that prevents GH overdose. This means Sermorelin stimulates GH release in bursts that mirror natural hormone rhythms, rather than creating the constant elevated levels seen with HGH injections.\n\nResearch shows Sermorelin also stimulates pituitary gene transcription of GH messenger RNA, which may help preserve pituitary reserve and slow the age-related decline of the growth hormone neuroendocrine axis. Studies in elderly subjects demonstrated that Sermorelin can restore more youthful GH secretory dynamics. It was discontinued commercially in 2008 due to manufacturing issues (not safety concerns) but remains available through compounding pharmacies.",
+    researchSources: [
+      { citation: "Sermorelin: A Review for Diagnosis and Treatment of GH Deficiency", pubmedId: "18031173" },
+      { citation: "Sermorelin: A Better Approach to Adult-Onset GH Insufficiency", pubmedId: "19675781" },
+      { citation: "Growth Hormone Secretagogues: History and Clinical Development", pubmedId: "32051912" },
+      { citation: "Beyond the Androgen Receptor: Role of GH Secretagogues in Body Composition", pubmedId: "32269641" }
+    ]
   },
   "ss-31": {
     name: "SS-31",
