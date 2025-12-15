@@ -110,42 +110,86 @@ export const peptideData: Record<string, PeptideData> = {
   "ghk-cu": {
     name: "GHK-Cu",
     slug: "ghk-cu",
-    aliases: "Copper Peptide",
+    aliases: "Copper Peptide, Copper Tripeptide-1, Glycyl-L-Histidyl-L-Lysine Copper",
     categories: ["Anti-Aging", "Recovery"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    overview: "GHK-Cu is a naturally occurring copper-binding tripeptide found in human blood, saliva, and urine. First isolated from human plasma in 1973, levels decline significantly with age—from about 200 ng/ml at age 20 to 80 ng/ml by age 60. Research has focused on its role in wound healing, tissue repair, and skin regeneration.",
+    researchPoints: [
+      "Potential to stimulate collagen, elastin, and glycosaminoglycan production",
+      "May accelerate wound healing and tissue repair",
+      "Studied for anti-wrinkle and skin firming properties",
+      "Potential anti-inflammatory and antioxidant effects"
+    ],
+    protocols: { amount: "1-2 mg/day (injection) or topical application", frequency: "Once daily", duration: "4-12 weeks", vialSizes: "50mg, 200mg" },
+    mechanism: "GHK-Cu is a tripeptide with the sequence Glycine-Histidine-Lysine bound to a copper ion. The peptide was discovered when researchers noticed that liver tissue from older individuals functioned more like younger tissue when exposed to blood from younger donors.\n\nGHK-Cu works through multiple mechanisms. It attracts immune cells and fibroblasts to injury sites, directly stimulating cells to produce collagen, elastin, and proteoglycans—key structural components of skin and connective tissue. The copper ion serves as a cofactor for enzymes involved in tissue remodeling.\n\nResearch shows GHK-Cu also modulates the activity of metalloproteinases and their inhibitors, helping remove damaged tissue while promoting new tissue formation. Gene studies indicate it can influence the expression of over 4,000 human genes, many related to tissue repair and antioxidant defense.",
+    researchSources: [
+      { citation: "Regenerative and Protective Actions of the GHK-Cu Peptide", pubmedId: "29986520" },
+      { citation: "GHK Peptide as a Natural Modulator of Multiple Cellular Pathways", pubmedId: "26236730" },
+      { citation: "The Human Tri-Peptide GHK and Tissue Remodeling", pubmedId: "18644225" },
+      { citation: "Skin Regenerative and Anti-Cancer Actions of Copper Peptides" }
+    ]
   },
   "ghrp-2": {
     name: "GHRP-2",
     slug: "ghrp-2",
-    aliases: "Growth Hormone Releasing Peptide-2",
-    categories: ["Recovery", "Anti-Aging"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Growth Hormone Releasing Peptide-2, Pralmorelin, KP-102",
+    categories: ["Anti-Aging", "Recovery", "Energy"],
+    overview: "GHRP-2 is a synthetic hexapeptide that stimulates growth hormone release by binding to the ghrelin receptor (GHS-R1a). Developed in the 1990s, it is considered one of the most potent growth hormone secretagogues in its class and has been extensively studied for its effects on GH secretion and appetite.",
+    researchPoints: [
+      "Potential to significantly increase natural growth hormone release",
+      "May stimulate appetite and food intake",
+      "Studied for possible muscle-protective effects",
+      "Works synergistically with GHRH for enhanced GH release"
+    ],
+    protocols: { amount: "100-300 mcg per dose", frequency: "2-3 times daily", duration: "8-12 weeks", vialSizes: "5mg, 10mg" },
+    mechanism: "GHRP-2 (sequence: D-Ala-D-β-Nal-Ala-Trp-D-Phe-Lys-NH₂) is a synthetic ghrelin mimetic that binds to the Growth Hormone Secretagogue Receptor 1a (GHS-R1a) in the pituitary gland and hypothalamus.\n\nUnlike GHRH which works through the cAMP pathway, GHRP-2 activates the phospholipid/protein kinase C pathway and mobilizes intracellular calcium. This different mechanism allows GHRP-2 to work synergistically with GHRH—when combined, they produce GH release greater than either alone.\n\nGHRP-2 also binds to receptors in areas of the brain that control appetite, which explains its ability to stimulate hunger. Research indicates it may also have direct effects on muscle tissue through GHS-R1a receptors, independent of growth hormone elevation.",
+    researchSources: [
+      { citation: "Growth Hormone-Releasing Peptide (GHRP)", pubmedId: "9893708" },
+      { citation: "Growth Hormone-Releasing Peptides: Clinical and Basic Aspects", pubmedId: "8950613" },
+      { citation: "GHRP-2 Increases Food Intake in Healthy Men", pubmedId: "15699539" },
+      { citation: "Cytoprotective Effects of Synthetic GHRPs", pubmedId: "28469491" }
+    ]
   },
   "ghrp-6": {
     name: "GHRP-6",
     slug: "ghrp-6",
-    aliases: "Growth Hormone Releasing Peptide-6",
-    categories: ["Recovery", "Anti-Aging"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Growth Hormone Releasing Peptide-6, Growth Hormone Releasing Hexapeptide, SKF-110679",
+    categories: ["Anti-Aging", "Recovery", "Energy"],
+    overview: "GHRP-6 is a synthetic hexapeptide and one of the first growth hormone releasing peptides developed. It stimulates GH release through the ghrelin receptor and has been studied for both its endocrine effects and its potential protective properties on various tissues including the heart.",
+    researchPoints: [
+      "Potential to increase growth hormone secretion",
+      "May stimulate appetite more strongly than other GHRPs",
+      "Studied for possible heart and tissue protective effects",
+      "Works synergistically with GHRH to amplify GH release"
+    ],
+    protocols: { amount: "100-300 mcg per dose", frequency: "2-3 times daily", duration: "8-12 weeks", vialSizes: "5mg, 10mg" },
+    mechanism: "GHRP-6 (sequence: His-D-Trp-Ala-Trp-D-Phe-Lys-NH₂) stimulates growth hormone release through mechanisms distinct from GHRH. It binds to two different receptors: the GHS-R1a (ghrelin receptor) and CD36 (a scavenger receptor).\n\nThrough GHS-R1a activation, GHRP-6 triggers phosphatidylinositol turnover and protein kinase C activation, leading to GH release from pituitary somatotrophs. The peptide requires endogenous GHRH for maximum effect—studies show blocking GHRH significantly reduces GHRP-6's ability to release GH.\n\nGHRP-6 has a notable effect on appetite stimulation, stronger than GHRP-2, due to its activation of hypothalamic feeding centers. Research has also explored its binding to CD36 receptors, which activates prosurvival pathways (PI-3K/AKT) and may contribute to tissue protective effects.",
+    researchSources: [
+      { citation: "Growth Hormone-Releasing Peptides", pubmedId: "9186261" },
+      { citation: "GHRP-6 Stimulates Phosphatidylinositol Turnover", pubmedId: "7772238" },
+      { citation: "GHRP-6 Requires Endogenous GHRH for Maximal GH Stimulation", pubmedId: "9543138" },
+      { citation: "GHRP-6 Prevents Doxorubicin-Induced Myocardial Damage", pubmedId: "38873418" }
+    ]
   },
   "hexarelin": {
     name: "Hexarelin",
     slug: "hexarelin",
-    aliases: "Examorelin",
-    categories: ["Recovery", "Anti-Aging"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Examorelin, HEX",
+    categories: ["Anti-Aging", "Recovery", "Energy"],
+    overview: "Hexarelin is a synthetic hexapeptide growth hormone secretagogue known for being one of the most potent GH releasers in its class. Beyond its endocrine effects, hexarelin has been extensively studied for its direct effects on heart tissue, acting through both the ghrelin receptor and a specific cardiac receptor (CD36).",
+    researchPoints: [
+      "Potential for strong growth hormone release",
+      "Studied extensively for heart-protective properties",
+      "May help protect heart tissue from damage",
+      "Potential effects independent of growth hormone"
+    ],
+    protocols: { amount: "100-200 mcg per dose", frequency: "2-3 times daily", duration: "8-12 weeks (note: may cause desensitization with prolonged use)", vialSizes: "2mg, 5mg" },
+    mechanism: "Hexarelin is a synthetic hexapeptide that binds to both the GHS-R1a (ghrelin receptor) and CD36, a scavenger receptor found in heart tissue. This dual receptor binding gives hexarelin unique properties compared to other GHRPs.\n\nAt the pituitary level, hexarelin stimulates GH release through the same mechanisms as other GHRPs—activating protein kinase C and calcium signaling. However, hexarelin's binding to cardiac CD36 receptors triggers independent protective pathways.\n\nResearch demonstrates hexarelin activates prosurvival signaling (PI-3K/AKT), reduces oxidative stress, and inhibits cell death pathways in heart tissue. These effects occur even in the absence of growth hormone, suggesting direct cardiac action. Studies show hexarelin is about 10 times more potent than ghrelin in terms of receptor activation.\n\nNote: Hexarelin may cause receptor desensitization with continuous use, potentially reducing effectiveness over time.",
+    researchSources: [
+      { citation: "The Cardiovascular Action of Hexarelin", pubmedId: "25278975" },
+      { citation: "Growth Hormone-Independent Cardioprotective Effects of Hexarelin", pubmedId: "10465272" },
+      { citation: "Identification of a New Growth Hormone-Releasing Peptide Receptor in the Heart", pubmedId: "10532947" },
+      { citation: "Hexarelin Protects Cardiomyocytes From Ischemia/Reperfusion Injury", pubmedId: "28321024" }
+    ]
   },
   "igf-1-lr3": {
     name: "IGF-1 LR3",
