@@ -465,61 +465,128 @@ export const peptideData: Record<string, PeptideData> = {
   "ss-31": {
     name: "SS-31",
     slug: "ss-31",
-    aliases: "Elamipretide, Bendavia",
-    categories: ["Energy", "Anti-Aging"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Elamipretide, MTP-131, Bendavia, Szeto-Schiller 31",
+    categories: ["Anti-Aging", "Energy"],
+    overview: "SS-31 is a synthetic tetrapeptide (D-Arg-Dmt-Lys-Phe-NH2) that selectively targets the inner mitochondrial membrane. Discovered by Hazel Szeto and Peter Schiller, it represents a novel class of mitochondria-targeted therapeutics. SS-31 has been extensively studied in clinical trials for heart failure, Barth syndrome, and other conditions involving mitochondrial dysfunction. Its unique mechanism involves binding to cardiolipin, a phospholipid essential for mitochondrial function.",
+    researchPoints: [
+      "Targets and protects mitochondrial membranes",
+      "May improve cellular energy (ATP) production",
+      "Studied for reducing oxidative stress at the source",
+      "Potential cardioprotective and neuroprotective effects"
+    ],
+    protocols: { amount: "0.25-0.5 mg/kg per dose", frequency: "Once daily", duration: "4-8 weeks", vialSizes: "5mg, 10mg" },
+    mechanism: "SS-31 is designed to concentrate within mitochondria, specifically targeting the inner mitochondrial membrane where it binds to cardiolipin with high affinity. Cardiolipin is a unique phospholipid that is almost exclusively found in the inner mitochondrial membrane and is essential for proper function of the electron transport chain.\n\nWhen SS-31 binds to cardiolipin, it stabilizes the mitochondrial membrane structure, promotes efficient electron transfer through the respiratory chain complexes, and inhibits cytochrome c peroxidase activity. This prevents cardiolipin peroxidation—a key event in mitochondrial damage during oxidative stress. By protecting cardiolipin, SS-31 helps maintain the cristae membrane structure required for ATP synthesis.\n\nResearch has shown that SS-31 reduces reactive oxygen species (ROS) production at the source, rather than simply scavenging free radicals after they're formed. Clinical trials in Barth syndrome (a mitochondrial cardiolipin disorder) demonstrated improvements in exercise tolerance and heart function. Studies also show SS-31 accelerates ATP recovery after ischemia in kidney and heart tissues.",
+    researchSources: [
+      { citation: "SS-31 Binds Lipid Bilayers and Modulates Surface Electrostatics", pubmedId: "32273339" },
+      { citation: "Mitochondrial-Targeted SS-31 Re-Energizes Ischemic Mitochondria by Interacting with Cardiolipin", pubmedId: "23687356" },
+      { citation: "Mitochondrial Protein Interaction Landscape of SS-31", pubmedId: "32554501" },
+      { citation: "SS-31 Ameliorates Kidney Disease", pubmedId: "35694206" }
+    ]
   },
   "tb-500": {
     name: "TB-500",
     slug: "tb-500",
-    aliases: "Thymosin Beta-4",
+    aliases: "Thymosin Beta-4, Tβ4, TB4",
     categories: ["Recovery"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    overview: "TB-500 is a synthetic version of the active region of thymosin beta-4, a naturally occurring 43-amino acid peptide found in high concentrations in blood platelets, wound fluid, and most tissues. Thymosin beta-4 is released by platelets at the site of injury and initiates the repair cascade. TB-500 has been extensively studied for its remarkable wound healing, tissue repair, and anti-inflammatory properties in various animal models and clinical trials.",
+    researchPoints: [
+      "Accelerates wound healing and tissue repair",
+      "May reduce inflammation and scar formation",
+      "Studied for promoting angiogenesis (new blood vessel formation)",
+      "Potential to enhance flexibility and reduce injury recovery time"
+    ],
+    protocols: { amount: "2-2.5 mg per dose (loading), 2-2.5 mg weekly (maintenance)", frequency: "Twice weekly during loading (4-6 weeks), then weekly", duration: "8-12 weeks", vialSizes: "2mg, 5mg" },
+    mechanism: "TB-500 works through multiple interconnected mechanisms that collectively promote tissue regeneration. Its primary function involves binding to and sequestering actin, a protein fundamental to cell structure and movement. By regulating actin, TB-500 promotes cellular migration—helping cells move efficiently to injury sites.\n\nResearch demonstrates that TB-500 significantly increases keratinocyte and endothelial cell migration, which are essential for wound closure and new blood vessel formation (angiogenesis). In animal studies, TB-500 increased re-epithelialization of full-thickness wounds by 42-61% compared to controls. It also promotes the formation of organized, mature collagen fibers rather than random scar tissue.\n\nTB-500 reduces inflammation by downregulating pro-inflammatory cytokines and suppressing NF-κB activation. It also decreases the number of myofibroblasts in wounds, which are responsible for scar formation and fibrosis. Clinical trials in humans with pressure ulcers and stasis ulcers showed accelerated healing by almost a month compared to standard treatment. Research also shows benefits for corneal healing, cardiac repair after ischemia, and ligament regeneration.",
+    researchSources: [
+      { citation: "Thymosin Beta-4 Accelerates Wound Healing", pubmedId: "10469335" },
+      { citation: "Thymosin Beta-4 Promotes Angiogenesis, Wound Healing, and Hair Follicle Development", pubmedId: "15037013" },
+      { citation: "Thymosin Beta-4: A Multi-Functional Regenerative Peptide", pubmedId: "22074294" },
+      { citation: "Regenerative Peptide Thymosin Beta-4 in Preclinical and Clinical Models", pubmedId: "23050815" }
+    ]
   },
   "tesamorelin": {
     name: "Tesamorelin",
     slug: "tesamorelin",
-    aliases: "Egrifta",
-    categories: ["Weight Loss", "Anti-Aging"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "TH9507, Egrifta, GHRH(1-44)",
+    categories: ["Growth Hormone", "Weight Loss", "Anti-Aging"],
+    overview: "Tesamorelin is a synthetic 44-amino acid peptide analog of human growth hormone-releasing hormone (GHRH). It was FDA-approved in 2010 for reducing excess visceral adipose tissue in HIV-infected patients with lipodystrophy. Tesamorelin has a hexenoyl moiety attached to the N-terminus that makes it resistant to degradation by the enzyme DPP-4, improving its half-life and efficacy compared to native GHRH.",
+    researchPoints: [
+      "Significant reduction in visceral (belly) fat—up to 18% in trials",
+      "Stimulates natural, pulsatile growth hormone release",
+      "May improve body composition and lipid profiles",
+      "Potential to reduce liver fat"
+    ],
+    protocols: { amount: "2 mg per dose", frequency: "Once daily", duration: "6-12 months", vialSizes: "1mg, 2mg" },
+    mechanism: "Tesamorelin acts on GHRH receptors in the pituitary gland, stimulating the synthesis and pulsatile release of endogenous growth hormone. This is significant because it preserves the body's natural feedback mechanisms and hormone rhythms, unlike direct growth hormone administration which creates constant elevated levels.\n\nWhen tesamorelin activates pituitary GHRH receptors, it triggers intracellular signaling cascades that stimulate growth hormone production and secretion. The released growth hormone then acts on the liver and other tissues to produce insulin-like growth factor-1 (IGF-1), which mediates many of growth hormone's effects including lipolysis, increased lean mass, and metabolic improvements.\n\nPhase 3 clinical trials demonstrated that tesamorelin reduced visceral adipose tissue by approximately 15-18% over 6 months, with improvements maintained at 12 months. Importantly, it selectively targets visceral fat without affecting subcutaneous fat or causing lipoatrophy. Studies also show reduced liver fat (hepatic steatosis), improved lipid profiles, and enhanced body image without significantly affecting glucose parameters at therapeutic doses.",
+    researchSources: [
+      { citation: "Metabolic Effects of Tesamorelin in Patients with HIV", pubmedId: "18077812" },
+      { citation: "Effects of Tesamorelin in HIV-Infected Patients with Abdominal Fat", pubmedId: "20101189" },
+      { citation: "Tesamorelin: A Growth Hormone-Releasing Factor Analogue", pubmedId: "22298602" },
+      { citation: "Effects of GHRH on Visceral Fat and Cardiovascular Indices", pubmedId: "25555516" }
+    ]
   },
   "tesofensine": {
     name: "Tesofensine",
     slug: "tesofensine",
+    aliases: "NS2330, TE",
     categories: ["Weight Loss", "Cognitive"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    overview: "Tesofensine is a novel triple monoamine reuptake inhibitor originally developed for Parkinson's and Alzheimer's disease. When significant weight loss was observed as a side effect in these trials, development shifted to obesity treatment. Tesofensine inhibits the reuptake of three key neurotransmitters—norepinephrine, dopamine, and serotonin—producing potent appetite suppression. Phase 2 trials showed twice the weight loss of then-available obesity medications.",
+    researchPoints: [
+      "Significant weight loss—up to 10.6% in clinical trials",
+      "Potent appetite suppression through multiple pathways",
+      "May improve mood and energy levels",
+      "Potential cognitive benefits"
+    ],
+    protocols: { amount: "0.25-0.5 mg per dose", frequency: "Once daily (oral)", duration: "24+ weeks", vialSizes: "Note: Investigational—not yet FDA approved for obesity" },
+    mechanism: "Tesofensine works by blocking the reuptake transporters for norepinephrine, dopamine, and serotonin in the brain. This increases the concentration of these neurotransmitters in the synaptic cleft, enhancing their signaling effects on appetite, satiety, and energy balance.\n\nResearch has identified that tesofensine's appetite-suppressing effects are primarily mediated through alpha-1 adrenoceptor and dopamine D1 receptor stimulation. The compound reverses the low dopamine levels typically seen in obesity, particularly in brain regions associated with reward and food intake (nucleus accumbens and prefrontal cortex). This addresses the reduced dopaminergic activity in obesity that may drive compensatory overeating.\n\nIn a Phase 2 trial, tesofensine produced dose-dependent weight loss of 4.5%, 9.2%, and 10.6% (at 0.25mg, 0.5mg, and 1.0mg doses) compared to 2.0% with placebo over 24 weeks. The 0.5mg dose showed optimal efficacy-to-side-effect ratio, with minimal cardiovascular effects. Tesofensine has a long half-life of approximately 9 days, allowing for once-daily dosing. Common side effects include dry mouth, nausea, and constipation.",
+    researchSources: [
+      { citation: "Effect of Tesofensine on Bodyweight Loss in Obese Patients", pubmedId: "18950853" },
+      { citation: "Tesofensine: A Monoamine Reuptake Inhibitor for Obesity", pubmedId: "19777399" },
+      { citation: "Tesofensine Induces Appetite Suppression via Alpha-1 and D1 Pathways", pubmedId: "20200509" },
+      { citation: "Tesofensine Reverses Low Forebrain Dopamine in Diet-Induced Obesity", pubmedId: "23932919" }
+    ]
   },
   "thymosin-alpha-1": {
     name: "Thymosin Alpha-1",
     slug: "thymosin-alpha-1",
-    aliases: "Ta1, Zadaxin",
+    aliases: "Tα1, Thymalfasin, Zadaxin",
     categories: ["Immune"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    overview: "Thymosin Alpha-1 is a naturally occurring 28-amino acid peptide originally isolated from the thymus gland. Its synthetic form, thymalfasin, is approved in over 35 countries for treating hepatitis B, hepatitis C, and as a vaccine adjuvant in immunocompromised patients. Thymosin Alpha-1 plays a fundamental role in T-cell maturation and immune system regulation. It has been studied extensively for viral infections, cancer immunotherapy, and as an immune system enhancer.",
+    researchPoints: [
+      "Enhances immune system function and T-cell activity",
+      "May improve response to vaccines in immunocompromised individuals",
+      "Studied for antiviral effects against hepatitis B and C",
+      "Potential adjunct therapy in cancer treatment"
+    ],
+    protocols: { amount: "1.6 mg per dose", frequency: "Twice weekly", duration: "6-12 months", vialSizes: "1.6mg, 3.2mg" },
+    mechanism: "Thymosin Alpha-1 exerts its immune-modulating effects through multiple mechanisms. It primarily acts by stimulating the maturation and differentiation of T-cells from precursor cells in the thymus into mature CD4+ and CD8+ T-cells. It also directly activates natural killer (NK) cells and enhances the activity of cytotoxic T-lymphocytes.\n\nA key mechanism involves Thymosin Alpha-1's interaction with Toll-like receptors (TLR2, TLR9) on dendritic cells, leading to activation of signaling pathways that stimulate the production of immune-related cytokines including IL-2, interferon-alpha, and interferon-gamma. This enhances both innate and adaptive immune responses while also having anti-inflammatory effects through suppression of IL-1β and TNF-α.\n\nClinical studies in chronic hepatitis B showed response rates of 26-40% with Thymosin Alpha-1 monotherapy, with enhanced effects when combined with interferon. In cancer patients, it has been shown to improve overall survival when used as adjuvant therapy in hepatocellular carcinoma and non-small cell lung cancer. During the COVID-19 pandemic, it was used as an immune modulator in severe cases to help prevent lymphopenia and cytokine storm.",
+    researchSources: [
+      { citation: "Thymosin Alpha-1: Comprehensive Review of the Literature", pubmedId: "33389448" },
+      { citation: "Immune Modulation with Thymosin Alpha-1 Treatment", pubmedId: "27450734" },
+      { citation: "Thymosin Alpha-1 in Cancer Therapy", pubmedId: "11137613" },
+      { citation: "Thymosin Alpha-1: Broader Applications in Immuno-Oncology", pubmedId: "36871535" }
+    ]
   },
   "tirzepatide": {
     name: "Tirzepatide",
     slug: "tirzepatide",
-    aliases: "Mounjaro, Zepbound",
+    aliases: "Mounjaro, Zepbound, LY3298176",
     categories: ["Weight Loss"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    overview: "Tirzepatide is a first-in-class dual agonist that activates both the glucose-dependent insulinotropic polypeptide (GIP) and glucagon-like peptide-1 (GLP-1) receptors. FDA-approved in 2022 for type 2 diabetes (Mounjaro) and 2023 for obesity (Zepbound), tirzepatide has demonstrated unprecedented efficacy in clinical trials with weight loss of up to 22.5% at the highest dose—surpassing all previously approved obesity medications.",
+    researchPoints: [
+      "Exceptional weight loss—up to 22.5% in clinical trials",
+      "Superior blood sugar control in type 2 diabetes",
+      "Improves multiple cardiovascular risk factors",
+      "May reduce liver fat and improve metabolic health"
+    ],
+    protocols: { amount: "2.5 mg to 15 mg (escalating doses)", frequency: "Once weekly (subcutaneous)", duration: "Ongoing treatment", vialSizes: "Available Doses: 2.5mg, 5mg, 7.5mg, 10mg, 12.5mg, 15mg" },
+    mechanism: "Tirzepatide is a 39-amino acid synthetic peptide designed to activate two incretin hormone receptors simultaneously. It has been engineered with approximately 8-9 times greater potency at the GIP receptor compared to native GIP, while showing slightly reduced but still significant activity at the GLP-1 receptor.\n\nGLP-1 receptor activation reduces appetite, slows gastric emptying, and enhances glucose-dependent insulin secretion. The addition of GIP receptor agonism provides complementary and potentially synergistic effects on energy balance, adipose tissue function, and insulin sensitivity. Research suggests tirzepatide may also exhibit biased signaling at the GLP-1 receptor, favoring cAMP generation over β-arrestin recruitment, which could contribute to its enhanced efficacy.\n\nThe SURMOUNT-1 trial in adults with obesity (without diabetes) showed that tirzepatide 15mg produced average weight loss of 22.5% over 72 weeks, with 63% of participants losing at least 20% of their body weight. The SURPASS trials in type 2 diabetes demonstrated HbA1c reductions of up to 2.3%, with about 30% of patients achieving normoglycemia. Common side effects are gastrointestinal (nausea, diarrhea, vomiting), particularly during dose escalation.",
+    researchSources: [
+      { citation: "Tirzepatide Once Weekly for Treatment of Obesity (SURMOUNT-1)", pubmedId: "35658024" },
+      { citation: "Tirzepatide: Dual GIP/GLP-1 Receptor Co-Agonist for Type 2 Diabetes", pubmedId: "36050763" },
+      { citation: "Tirzepatide is an Imbalanced and Biased Dual Receptor Agonist", pubmedId: "32960258" },
+      { citation: "Role of Tirzepatide in Management of Type 2 Diabetes (SURPASS Trials)", pubmedId: "33325008" }
+    ]
   },
 };
 
@@ -539,5 +606,5 @@ export const getPeptidesByCategory = (category: Category): PeptideData[] => {
 };
 
 export const getAllCategories = (): Category[] => {
-  return ["Weight Loss", "Sleep", "Cognitive", "Energy", "Anti-Aging", "Immune", "Recovery"];
+  return ["Weight Loss", "Sleep", "Cognitive", "Energy", "Anti-Aging", "Immune", "Recovery", "Sexual Health", "Growth Hormone", "Gut Health", "Detoxification"];
 };
