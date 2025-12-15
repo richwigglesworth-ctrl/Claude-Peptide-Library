@@ -1,4 +1,4 @@
-export type Category = "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery" | "Sexual Health" | "Growth Hormone";
+export type Category = "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery" | "Sexual Health" | "Growth Hormone" | "Gut Health" | "Detoxification";
 
 export interface ResearchSource {
   citation: string;
@@ -194,12 +194,23 @@ export const peptideData: Record<string, PeptideData> = {
   "igf-1-lr3": {
     name: "IGF-1 LR3",
     slug: "igf-1-lr3",
-    aliases: "Long R3 IGF-1",
-    categories: ["Recovery", "Anti-Aging"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Long R3 IGF-1, Long Arginine 3-IGF-1, LR3-IGF-1",
+    categories: ["Growth Hormone", "Recovery"],
+    overview: "IGF-1 LR3 is a synthetic, modified version of human insulin-like growth factor 1 (IGF-1). It contains 83 amino acids compared to the 70 amino acids in natural IGF-1, with an arginine substituted for glutamic acid at position 3 and an additional 13 amino acids at the N-terminus. These modifications give IGF-1 LR3 significantly reduced binding to IGF binding proteins (IGFBPs), resulting in greater bioavailability and approximately three times the potency of natural IGF-1.",
+    researchPoints: [
+      "Significantly more potent than natural IGF-1 with extended activity",
+      "May support muscle growth and regeneration",
+      "Potential to improve body composition",
+      "Studied for effects on protein synthesis and cell proliferation"
+    ],
+    protocols: { amount: "20-50 mcg per day", frequency: "Once daily or split into multiple administrations", duration: "4-6 weeks, with breaks", vialSizes: "1mg" },
+    mechanism: "IGF-1 LR3 works by binding to and activating the IGF-1 receptor (IGF1R) found on cells throughout the body. This receptor activation triggers intracellular signaling cascades that promote cell growth, proliferation, and survival. The key advantage of IGF-1 LR3 over natural IGF-1 is its dramatically reduced affinity for IGF binding proteins.\n\nNormally, over 98% of circulating IGF-1 is bound to IGFBPs, which limit its availability and activity. IGF-1 LR3's structural modifications prevent this binding, allowing it to remain active in the bloodstream for approximately 20-30 hours compared to IGF-1's half-life of 12-15 hours. This extended bioavailability results in approximately 2-3 times greater potency than native IGF-1.\n\nResearch suggests that IGF-1 LR3 stimulates protein synthesis, promotes amino acid uptake into muscle cells, and may act as a myostatin inhibitor to prevent muscle breakdown. Studies have also investigated its role in muscle regeneration following injury, showing that IGF-1 can enhance muscle healing in animal models.",
+    researchSources: [
+      { citation: "IGF-1 and Its Monitoring in Medical Diagnostic and Sports", pubmedId: "33573246" },
+      { citation: "IGF-1 Roles in Skeletal Muscle Growth and Differentiation", pubmedId: "20381487" },
+      { citation: "LR3-IGF-I Infusion Stimulates Organ Growth in Guinea Pigs", pubmedId: "7561636" },
+      { citation: "Detection of IGF-I Analogs for Antidoping Purposes", pubmedId: "33587816" }
+    ]
   },
   "ipamorelin": {
     name: "Ipamorelin",
@@ -213,22 +224,44 @@ export const peptideData: Record<string, PeptideData> = {
   "kpv": {
     name: "KPV",
     slug: "kpv",
-    aliases: "Lysine-Proline-Valine",
-    categories: ["Immune", "Recovery"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "Alpha-MSH (11-13), Lysine-Proline-Valine",
+    categories: ["Immune", "Gut Health"],
+    overview: "KPV is a naturally occurring tripeptide consisting of three amino acids: lysine, proline, and valine. It represents the C-terminal fragment (amino acids 11-13) of alpha-melanocyte-stimulating hormone (α-MSH). Despite being the smallest active fragment of α-MSH, KPV retains potent anti-inflammatory properties and has shown promise in research for inflammatory bowel disease, wound healing, and antimicrobial applications.",
+    researchPoints: [
+      "Potent anti-inflammatory effects without immunosuppression",
+      "May support gut health and intestinal healing",
+      "Studied for antimicrobial properties against bacteria and fungi",
+      "Potential wound healing and tissue repair benefits"
+    ],
+    protocols: { amount: "200-500 mcg per dose", frequency: "1-2 times daily", duration: "4-8 weeks", vialSizes: "5mg, 10mg" },
+    mechanism: "KPV exerts its anti-inflammatory effects through a unique mechanism that differs from the parent α-MSH molecule. While α-MSH typically works through melanocortin receptors (particularly MC1R), research indicates that KPV's effects appear to be largely independent of these classical receptor pathways.\n\nStudies show that KPV enters cells through the PepT1 transporter, a peptide transporter expressed in intestinal epithelial cells and immune cells. Once inside cells, KPV inhibits the NF-κB and MAPK inflammatory signaling pathways, which are master regulators of inflammatory gene expression. This results in decreased production of pro-inflammatory cytokines like IL-1β, TNF-α, and IL-8.\n\nIn animal models of inflammatory bowel disease (both DSS colitis and transfer colitis), KPV treatment led to faster recovery, reduced inflammatory infiltrates, and decreased tissue damage. Importantly, KPV also demonstrates antimicrobial activity against pathogens including Staphylococcus aureus and Candida albicans at physiological concentrations, without impairing the immune system's ability to kill pathogens.",
+    researchSources: [
+      { citation: "KPV Has Anti-Inflammatory Potential in Murine Models of IBD", pubmedId: "18092346" },
+      { citation: "PepT1-Mediated KPV Uptake Reduces Intestinal Inflammation", pubmedId: "18061177" },
+      { citation: "Alpha-MSH Related Peptides: A New Class of Anti-Inflammatory Drugs", pubmedId: "17934097" },
+      { citation: "Antimicrobial Effects of Alpha-MSH Peptides", pubmedId: "10670585" }
+    ]
   },
   "l-glutathione": {
     name: "L-Glutathione",
     slug: "l-glutathione",
-    aliases: "GSH, Reduced Glutathione",
-    categories: ["Immune", "Anti-Aging"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    aliases: "GSH, Reduced Glutathione, γ-Glutamyl-cysteinyl-glycine",
+    categories: ["Detoxification", "Anti-Aging"],
+    overview: "Glutathione is a tripeptide composed of three amino acids: glutamate, cysteine, and glycine. Often called the \"master antioxidant,\" it is the most abundant intracellular antioxidant in mammalian cells. Glutathione plays critical roles in protecting cells from oxidative damage, detoxifying harmful substances, supporting immune function, and maintaining cellular health. Levels naturally decline with age and in various disease states.",
+    researchPoints: [
+      "Primary cellular antioxidant protecting against oxidative stress",
+      "Essential for detoxification of xenobiotics and heavy metals",
+      "May support immune system function",
+      "Potential anti-aging and cellular protection effects"
+    ],
+    protocols: { amount: "250-500 mg per dose (oral), 200-600 mg (IV)", frequency: "Once daily", duration: "Ongoing or cyclical", vialSizes: "Reduced glutathione, liposomal, IV, or precursors (NAC)" },
+    mechanism: "Glutathione functions through multiple interconnected mechanisms. As a direct antioxidant, it neutralizes reactive oxygen species (ROS), reactive nitrogen species, hydroxyl radicals, and lipid peroxides. It also serves as a cofactor for glutathione peroxidases, which detoxify hydrogen peroxide and organic peroxides, and for glutathione S-transferases, which conjugate toxins for elimination.\n\nThe glutathione system operates in a cycle: reduced glutathione (GSH) donates electrons to neutralize free radicals, becoming oxidized glutathione (GSSG) in the process. Glutathione reductase then regenerates GSH using NADPH as a cofactor. The ratio of GSH to GSSG reflects cellular redox status—a higher ratio indicates healthy antioxidant capacity.\n\nGlutathione is also essential for the detoxification of xenobiotics (foreign compounds), heavy metals like mercury, and endogenous toxins. Through the mercapturic acid pathway, glutathione conjugates bind to electrophilic compounds, making them water-soluble for excretion. Additionally, glutathione recycles other antioxidants like vitamins C and E, regenerating them after they neutralize free radicals.",
+    researchSources: [
+      { citation: "The Antioxidant Glutathione", pubmedId: "36707132" },
+      { citation: "Glutathione Synthesis and Its Role in Redox Signaling", pubmedId: "22504020" },
+      { citation: "Regulation of Glutathione Synthesis", pubmedId: "18601945" },
+      { citation: "Glutathione: Dual Roles in Carcinogenesis and Chemoprevention", pubmedId: "30727890" }
+    ]
   },
   "melanotan-ii": {
     name: "Melanotan II",
@@ -327,12 +360,23 @@ export const peptideData: Record<string, PeptideData> = {
   "retatrutide": {
     name: "Retatrutide",
     slug: "retatrutide",
-    aliases: "LY3437943",
+    aliases: "LY3437943, Triple Agonist",
     categories: ["Weight Loss"],
-    overview: "Brief beginner-friendly description coming soon.",
-    researchPoints: ["Research point 1", "Research point 2", "Research point 3"],
-    protocols: { amount: "Placeholder", frequency: "Placeholder", duration: "Placeholder", vialSizes: "Placeholder" },
-    mechanism: "Detailed scientific explanation coming soon. This section will cover mechanism of action, relevant pathways, and research background."
+    overview: "Retatrutide is a novel triple receptor agonist developed by Eli Lilly that simultaneously activates three receptors: glucagon-like peptide-1 (GLP-1), glucose-dependent insulinotropic polypeptide (GIP), and glucagon receptors. In clinical trials, retatrutide has demonstrated unprecedented weight loss results—up to 24.2% body weight reduction at 48 weeks—making it potentially the most effective pharmacological weight loss agent studied to date. It is currently in Phase 3 clinical trials.",
+    researchPoints: [
+      "Unprecedented weight loss—up to 24% in clinical trials",
+      "Significant improvements in blood sugar control",
+      "May reduce liver fat and improve metabolic parameters",
+      "Potential cardiovascular and metabolic benefits"
+    ],
+    protocols: { amount: "Escalating doses from 1mg to 12mg", frequency: "Once weekly (subcutaneous)", duration: "Ongoing treatment", vialSizes: "Note: Currently investigational—not yet FDA approved" },
+    mechanism: "Retatrutide works by activating three distinct receptor systems that work synergistically to reduce body weight and improve metabolic health. Each receptor contributes different but complementary effects:\n\nGLP-1 receptor activation reduces appetite, slows gastric emptying, and enhances glucose-dependent insulin secretion. GIP receptor activation (where retatrutide is approximately 9 times more potent than native GIP) works synergistically with GLP-1 to enhance satiety and improve insulin sensitivity. Glucagon receptor activation increases energy expenditure, promotes fat oxidation in the liver, reduces hepatic lipogenesis, and may enhance lipolysis in adipose tissue.\n\nPhase 2 clinical trials showed remarkable results: participants receiving retatrutide 12mg weekly lost an average of 24.2% of their body weight over 48 weeks, compared to 2.1% with placebo. In people with type 2 diabetes, HbA1c improved by up to 2.2%, with 82% of participants achieving HbA1c ≤6.5%. The side effect profile is similar to other GLP-1 agonists, with gastrointestinal symptoms (nausea, diarrhea, vomiting) being most common, particularly during dose escalation.",
+    researchSources: [
+      { citation: "Triple-Hormone-Receptor Agonist Retatrutide for Obesity—Phase 2 Trial", pubmedId: "37385280" },
+      { citation: "Retatrutide for People with Type 2 Diabetes—Phase 2 Trial", pubmedId: "37385280" },
+      { citation: "LY3437943: Novel Triple GLP-1, GIP, Glucagon Receptor Agonist", pubmedId: "36070752" },
+      { citation: "Retatrutide Delays Gastric Emptying", pubmedId: "37311727" }
+    ]
   },
   "selank": {
     name: "Selank",
