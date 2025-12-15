@@ -2,63 +2,27 @@ import { useState, useMemo } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Search, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getAllPeptides, getAllCategories, type Category } from "@/data/peptides";
 
-type Category = "All" | "Weight Loss" | "Sleep" | "Cognitive" | "Energy" | "Anti-Aging" | "Immune" | "Recovery";
+type FilterCategory = "All" | Category;
 
-interface Peptide {
-  name: string;
-  slug: string;
-  categories: Category[];
-  description: string;
-}
-
-const categories: Category[] = ["All", "Weight Loss", "Sleep", "Cognitive", "Energy", "Anti-Aging", "Immune", "Recovery"];
-
-const peptides: Peptide[] = [
-  { name: "AOD-9604", slug: "aod-9604", categories: ["Weight Loss"], description: "Description coming soon." },
-  { name: "BPC-157", slug: "bpc-157", categories: ["Recovery"], description: "Description coming soon." },
-  { name: "CJC-1295 (No DAC)", slug: "cjc-1295", categories: ["Anti-Aging", "Recovery"], description: "Description coming soon." },
-  { name: "Epithalon", slug: "epithalon", categories: ["Anti-Aging"], description: "Description coming soon." },
-  { name: "GHK-Cu", slug: "ghk-cu", categories: ["Anti-Aging", "Recovery"], description: "Description coming soon." },
-  { name: "GHRP-2", slug: "ghrp-2", categories: ["Recovery", "Anti-Aging"], description: "Description coming soon." },
-  { name: "GHRP-6", slug: "ghrp-6", categories: ["Recovery", "Anti-Aging"], description: "Description coming soon." },
-  { name: "Hexarelin", slug: "hexarelin", categories: ["Recovery", "Anti-Aging"], description: "Description coming soon." },
-  { name: "IGF-1 LR3", slug: "igf-1-lr3", categories: ["Recovery", "Anti-Aging"], description: "Description coming soon." },
-  { name: "Ipamorelin", slug: "ipamorelin", categories: ["Anti-Aging", "Sleep"], description: "Description coming soon." },
-  { name: "KPV", slug: "kpv", categories: ["Immune", "Recovery"], description: "Description coming soon." },
-  { name: "L-Glutathione", slug: "l-glutathione", categories: ["Immune", "Anti-Aging"], description: "Description coming soon." },
-  { name: "Melanotan II", slug: "melanotan-ii", categories: ["Energy"], description: "Description coming soon." },
-  { name: "MOTS-C", slug: "mots-c", categories: ["Energy", "Weight Loss"], description: "Description coming soon." },
-  { name: "NAD+", slug: "nad", categories: ["Energy", "Anti-Aging", "Cognitive"], description: "Description coming soon." },
-  { name: "PT-141", slug: "pt-141", categories: ["Energy"], description: "Description coming soon." },
-  { name: "Retatrutide", slug: "retatrutide", categories: ["Weight Loss"], description: "Description coming soon." },
-  { name: "Selank", slug: "selank", categories: ["Cognitive", "Immune"], description: "Description coming soon." },
-  { name: "Semaglutide", slug: "semaglutide", categories: ["Weight Loss"], description: "Description coming soon." },
-  { name: "Semax", slug: "semax", categories: ["Cognitive", "Energy"], description: "Description coming soon." },
-  { name: "Sermorelin", slug: "sermorelin", categories: ["Anti-Aging", "Sleep"], description: "Description coming soon." },
-  { name: "SS-31", slug: "ss-31", categories: ["Energy", "Anti-Aging"], description: "Description coming soon." },
-  { name: "TB-500", slug: "tb-500", categories: ["Recovery"], description: "Description coming soon." },
-  { name: "Tesamorelin", slug: "tesamorelin", categories: ["Weight Loss", "Anti-Aging"], description: "Description coming soon." },
-  { name: "Tesofensine", slug: "tesofensine", categories: ["Weight Loss", "Cognitive"], description: "Description coming soon." },
-  { name: "Thymosin Alpha-1", slug: "thymosin-alpha-1", categories: ["Immune"], description: "Description coming soon." },
-  { name: "Tirzepatide", slug: "tirzepatide", categories: ["Weight Loss"], description: "Description coming soon." },
-];
+const categories: FilterCategory[] = ["All", ...getAllCategories()];
 
 export default function PeptideLibrary() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<Category>("All");
+  const [selectedCategory, setSelectedCategory] = useState<FilterCategory>("All");
   
+  const allPeptides = useMemo(() => getAllPeptides(), []);
 
   const filteredPeptides = useMemo(() => {
-    return peptides.filter((peptide) => {
+    return allPeptides.filter((peptide) => {
       const matchesSearch = peptide.name.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesCategory = selectedCategory === "All" || peptide.categories.includes(selectedCategory);
+      const matchesCategory = selectedCategory === "All" || peptide.categories.includes(selectedCategory as Category);
       return matchesSearch && matchesCategory;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, allPeptides]);
 
   return (
     <div className="page-container">
@@ -125,7 +89,7 @@ export default function PeptideLibrary() {
                   </span>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{peptide.description}</p>
+              <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{peptide.overview}</p>
               <span className="text-sm text-primary font-medium inline-flex items-center gap-1">
                 Learn More <ArrowRight className="h-3 w-3" />
               </span>
